@@ -28,8 +28,8 @@
 - Link to Assignment 2: [**User Personas & Information Architecture**](assignments/user-personas/)  
 - Link to Assignment 3: [**Deploying Application**](https://honey-heaven-xi.vercel.app/)  
 - Link to Assignment 4: [**High-Fidelity Prototypes**](assignments/high-fidelity-prototypes)  
-- Link to Assignment 5: [**Dynamic routes, data fetching**](URL_TO_ASSIGNMENT_3) <!-- Replace with actual URL -->
-- Link to Assignment 6: [**Assignment 6**](URL_TO_ASSIGNMENT_3) <!-- Replace with actual URL -->
+- Link to Assignment 5: [**Dynamic routes, data fetching**](https://honey-heaven-xi.vercel.app/) 
+- Link to Assignment 6: [**Assignment 6**](URL_TO_ASSIGNMENT_6) <!-- Replace with actual URL -->
 <!-- Add more assignments as necessary -->
 
 ## Project Requirements
