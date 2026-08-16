@@ -1,0 +1,141 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { RotateCcw, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { Progress } from "@/components/ui/progress";
+import SectionHeading from "@/components/common/SectionHeading";
+import { useCart } from "@/lib/context/CartContext";
+import { quizQuestions, getQuizRecommendation } from "@/lib/data/quiz";
+import type { QuizTag } from "@/lib/types";
+
+export default function HoneyFinderQuiz() {
+  const [step, setStep] = useState(0);
+  const [tags, setTags] = useState<QuizTag[]>([]);
+  const { addItem } = useCart();
+
+  const isDone = step >= quizQuestions.length;
+  const progress = Math.round(
+    (Math.min(step, quizQuestions.length) / quizQuestions.length) * 100
+  );
+
+  function selectOption(optionTags: QuizTag[]) {
+    setTags((prev) => [...prev, ...optionTags]);
+    setStep((prev) => prev + 1);
+  }
+
+  function retake() {
+    setStep(0);
+    setTags([]);
+  }
+
+  const result = isDone ? getQuizRecommendation(tags) : null;
+
+  function handleAddResultToCart() {
+    if (!result) return;
+    addItem(result, 1);
+    toast.success(`${result.name} added to cart`);
+  }
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="overflow-hidden rounded-3xl border border-honey-cream-dark bg-white shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          {/* Left: framing copy */}
+          <div className="honeycomb-bg flex flex-col justify-center gap-4 bg-honey-cream-dark p-8 sm:p-12">
+            <span className="flex w-fit items-center gap-2 rounded-full bg-honey-indigo/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Find Your Honey
+            </span>
+            <SectionHeading
+              title="Not sure which honey is for you?"
+              description="Answer three quick questions and we'll match you with the jar to start with. Takes about 30 seconds."
+            />
+          </div>
+
+          {/* Right: interactive quiz */}
+          <div className="flex flex-col justify-center p-8 sm:p-12">
+            {!isDone ? (
+              <div>
+                <div className="mb-6 flex items-center gap-3">
+                  <Progress value={progress} className="h-1.5" />
+                  <span className="shrink-0 text-xs font-medium text-honey-brown-light/70">
+                    {Math.min(step + 1, quizQuestions.length)} / {quizQuestions.length}
+                  </span>
+                </div>
+                <h3 className="font-serif text-xl font-semibold text-honey-brown">
+                  {quizQuestions[step].question}
+                </h3>
+                <div className="mt-6 flex flex-col gap-3">
+                  {quizQuestions[step].options.map((option) => (
+                    <button
+                      key={option.label}
+                      type="button"
+                      onClick={() => selectOption(option.tags)}
+                      className="rounded-xl border border-honey-cream-dark bg-honey-cream px-5 py-3.5 text-left text-sm font-medium text-honey-brown transition-colors hover:border-honey-indigo hover:bg-honey-indigo/5"
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : result ? (
+              <div className="flex flex-col gap-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
+                  Your match
+                </span>
+                <div className="flex gap-4">
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-honey-cream-dark">
+                    <Image
+                      src={result.images[0]}
+                      alt={result.name}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-honey-brown">
+                      {result.name}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-sm text-honey-brown-light/90">
+                      {result.shortDescription}
+                    </p>
+                    <p className="mt-1 font-serif text-lg font-semibold text-honey-brown">
+                      €{result.price.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={handleAddResultToCart}
+                    className="rounded-lg bg-honey-indigo px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
+                  >
+                    Add to Cart
+                  </button>
+                  <Link
+                    href={`/shop/${result.slug}`}
+                    className="rounded-lg border-2 border-honey-brown/20 px-5 py-2.5 text-sm font-semibold text-honey-brown transition-colors hover:bg-honey-cream"
+                  >
+                    View Product
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={retake}
+                    className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-honey-brown-light/70 hover:text-honey-brown"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Retake quiz
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
