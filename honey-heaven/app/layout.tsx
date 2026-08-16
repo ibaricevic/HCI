@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-<link rel="icon" href="/HH-icon.png" sizes="32x32"/>
+import { Toaster } from "@/components/ui/sonner";
+import { CartProvider } from "@/lib/context/CartContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Honey Heaven",
-  description: "A sweet place for honey lovers everywhere.",
+  title: {
+    default: "Honey Heaven | Family Apiary in Croatia",
+    template: "%s | Honey Heaven",
+  },
+  description:
+    "A family-run apiary in Croatia producing raw honey, bee pollen, propolis, royal jelly and handmade beeswax gifts — harvested with care across Istria and Dalmatia.",
+  icons: {
+    icon: "/hh-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -27,12 +37,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+      <body className={`${fraunces.variable} ${inter.variable} antialiased`}>
+        <CartProvider>
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+        </CartProvider>
+        <Toaster position="bottom-right" richColors />
       </body>
     </html>
   );

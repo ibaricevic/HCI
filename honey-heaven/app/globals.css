@@ -1,27 +1,130 @@
 @import "tailwindcss";
 
+/*
+  Honey Heaven brand theme.
+  Semantic tokens (background/foreground/primary/...) follow the shadcn/ui
+  convention so every component in components/ui/* picks these up automatically.
+  Literal --color-honey-* tokens are exposed too, for spots that want the exact
+  brand hue rather than the semantic role (e.g. a decorative teal dot).
+*/
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  /* Warm honey palette */
+  --background: #fff8ec;
+  --foreground: #4a3222;
+
+  --card: #ffffff;
+  --card-foreground: #4a3222;
+  --popover: #ffffff;
+  --popover-foreground: #4a3222;
+
+  /* Primary CTA = indigo, tying body buttons back to the navbar "Sign up" button */
+  --primary: #6c63ff;
+  --primary-foreground: #ffffff;
+
+  /* Secondary = soft teal, from the logo's wings, used sparingly */
+  --secondary: #a8d8d0;
+  --secondary-foreground: #2f463f;
+
+  /* Accent = honey amber, used for hovers, highlights, section accents */
+  --accent: #e8a33d;
+  --accent-foreground: #3d2814;
+
+  --muted: #f3e6cc;
+  --muted-foreground: #6b4226;
+
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+
+  --border: #e7d6b8;
+  --input: #e2d0ae;
+  --ring: #6c63ff;
+
+  /* Literal brand colors, for one-off use outside the semantic roles above */
+  --color-honey-amber: #d9a441;
+  --color-honey-gold: #f2b705;
+  --color-honey-dark: #e8a33d;
+  --color-honey-brown: #4a3222;
+  --color-honey-brown-light: #6b4226;
+  --color-honey-cream: #fff8ec;
+  --color-honey-cream-dark: #fbf3e1;
+  --color-honey-teal: #a8d8d0;
+  --color-honey-teal-dark: #6fafa3;
+  --color-honey-indigo: #6c63ff;
+  --color-honey-navy: #1e2536;
+  --color-honey-navy-light: #2a3348;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-honey-amber: var(--color-honey-amber);
+  --color-honey-gold: var(--color-honey-gold);
+  --color-honey-dark: var(--color-honey-dark);
+  --color-honey-brown: var(--color-honey-brown);
+  --color-honey-brown-light: var(--color-honey-brown-light);
+  --color-honey-cream: var(--color-honey-cream);
+  --color-honey-cream-dark: var(--color-honey-cream-dark);
+  --color-honey-teal: var(--color-honey-teal);
+  --color-honey-teal-dark: var(--color-honey-teal-dark);
+  --color-honey-indigo: var(--color-honey-indigo);
+  --color-honey-navy: var(--color-honey-navy);
+  --color-honey-navy-light: var(--color-honey-navy-light);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Subtle honeycomb texture accent for section backgrounds. Low-opacity SVG,
+   tiled — echoes the honeycomb motif in the logo. Apply alongside a
+   background color, e.g. <section class="relative bg-honey-cream-dark honeycomb-bg"> */
+.honeycomb-bg {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='104'%20viewBox='0%200%2060%20104'%3E%3Cpath%20fill='none'%20stroke='%234A3222'%20stroke-opacity='0.14'%20stroke-width='1.5'%20d='M30%200L0%2017.3v34.6L30%2069.3l30-17.4V17.3L30%200zM30%2069.3v34.7M0%2051.9L-30%2069.3M60%2051.9l30%2017.4M0%2017.3L-30%200M60%2017.3l30-17.3'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 60px 104px;
+}
+
+/* Thin horizontal-scroll rows (product carousels): visible drag scroll,
+   hidden native scrollbar but still keyboard/wheel scrollable. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
