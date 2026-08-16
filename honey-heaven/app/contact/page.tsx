@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -8,7 +10,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { MapPin, Phone, Mail, Clock, Truck } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Truck, Instagram, CalendarDays } from "lucide-react";
+import NewsletterSignup from "@/components/home/NewsletterSignup";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -63,6 +66,21 @@ const faqs = [
     question: "Do you offer wholesale pricing?",
     answer: "Yes, we work with select retailers and restaurants. Contact us at orders@honeyheaven.hr with details about your business for wholesale inquiries.",
   },
+];
+
+const instagramSeeds = [
+  "ig-honeycomb-frame",
+  "ig-jar-lineup",
+  "ig-lavender-field",
+  "ig-farm-visit",
+  "ig-beekeeper-suit",
+  "ig-honey-pour",
+];
+
+const upcomingEvents = [
+  { date: "20 September 2026", title: "Late Bloom Honey Tasting" },
+  { date: "4 October 2026", title: "Beekeeping for Beginners Workshop" },
+  { date: "18 October 2026", title: "Autumn Farm Open Day" },
 ];
 
 const shippingInfo = [
@@ -151,6 +169,101 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* Map */}
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <h2 className="font-serif text-2xl font-bold text-accent">Find Us</h2>
+          <p className="mt-2 text-muted-foreground">
+            Honey Heaven Farm, Countryside Road 42, 52440 Poreč, Istria, Croatia.
+          </p>
+          <div className="mt-6 overflow-hidden rounded-2xl border border-honey-cream-dark">
+            <iframe
+              title="Map showing the Honey Heaven farm near Poreč, Istria"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=13.55%2C45.20%2C13.64%2C45.25&layer=mapnik&marker=45.2269%2C13.5958"
+              className="h-80 w-full sm:h-96"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Community & social */}
+      <section className="bg-secondary/30 py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                  <Instagram className="h-5 w-5 text-primary" />
+                </div>
+                <h2 className="font-serif text-2xl font-bold text-accent">
+                  Follow Along
+                </h2>
+              </div>
+              <p className="mt-2 text-muted-foreground">
+                We post from the apiary most weeks —{" "}
+                <Link
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-honey-indigo hover:underline"
+                >
+                  @honeyheavenhr
+                </Link>{" "}
+                on Instagram.
+              </p>
+              <div className="mt-6 grid grid-cols-3 gap-2">
+                {instagramSeeds.map((seed) => (
+                  <div
+                    key={seed}
+                    className="relative aspect-square overflow-hidden rounded-lg bg-honey-cream-dark"
+                  >
+                    <Image
+                      src={`https://picsum.photos/seed/${seed}/300/300`}
+                      alt=""
+                      fill
+                      sizes="150px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                  <CalendarDays className="h-5 w-5 text-primary" />
+                </div>
+                <h2 className="font-serif text-2xl font-bold text-accent">
+                  Upcoming Events
+                </h2>
+              </div>
+              <ul className="mt-6 flex flex-col gap-4">
+                {upcomingEvents.map((event) => (
+                  <li key={event.title}>
+                    <Card>
+                      <CardContent className="flex items-center justify-between gap-4 p-4">
+                        <span className="font-medium text-accent">{event.title}</span>
+                        <span className="shrink-0 text-sm text-muted-foreground">
+                          {event.date}
+                        </span>
+                      </CardContent>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/learn-and-visit"
+                className="mt-6 inline-block text-sm font-semibold text-honey-indigo hover:underline"
+              >
+                See all tours &amp; workshops →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Shipping Info */}
       <section id="shipping" className="bg-secondary/30 py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -178,6 +291,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Newsletter */}
+      <NewsletterSignup />
 
       {/* FAQ */}
       <section id="faq" className="py-12 lg:py-16">

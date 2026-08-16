@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Link2 } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ShareButton() {
   const [copied, setCopied] = useState(false);
@@ -9,32 +11,27 @@ export default function ShareButton() {
     try {
       const url = window.location.href;
 
-      // Try native share on mobile
-      
       if (navigator.share) {
-        
         await navigator.share({ title: document.title, url });
         return;
       }
 
-      // Fallback: copy link
       await navigator.clipboard.writeText(url);
       setCopied(true);
-
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      // Last fallback if clipboard fails
-      alert("Could not share automatically. Please copy the URL from the address bar.");
+      toast.error("Could not share automatically. Copy the URL from the address bar instead.");
     }
   }
 
   return (
     <button
-      className="inline-flex items-center gap-2 border rounded px-3 py-1 hover:bg-gray-50"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-honey-cream-dark px-3 py-1.5 text-honey-brown transition-colors hover:bg-honey-cream"
       onClick={handleShare}
       type="button"
     >
-      🔗 {copied ? "Copied!" : "Share"}
+      <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+      {copied ? "Copied!" : "Share"}
     </button>
   );
 }

@@ -1,160 +1,118 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import NewsletterSignup from "@/components/home/NewsletterSignup";
+import { blogPosts } from "@/lib/data/blog";
 
-type Post = {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
+export const metadata: Metadata = {
+  title: "Journal",
+  description:
+    "Beekeeping stories, honey recipes and notes from the hive — the Honey Heaven journal.",
 };
 
-async function getPosts(): Promise<Post[]> {
-  const res = await fetch("https://jsonplaceholder.typicode.com/posts", {
-    cache: "no-store",
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
   });
-
-  if (!res.ok) return [];
-  return res.json();
 }
 
-export default async function BlogPage() {
-  const posts = await getPosts();
-
-  if (!posts.length) {
-    return (
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <h1 className="text-3xl font-serif text-amber-900">Our Blog</h1>
-        <p className="mt-2 text-gray-600">No posts found.</p>
-      </section>
-    );
-  }
-
-  const featured = posts[0];
-  const recent = posts.slice(1, 7);
+export default function BlogPage() {
+  const posts = [...blogPosts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+  const [featured, ...rest] = posts;
 
   return (
-    <section className="px-6 py-12 max-w-7xl mx-auto">
-      {/* Header */}
-      <header className="text-center mb-10">
-        <h1 className="text-4xl md:text-5xl font-serif text-amber-900 mb-2">
-          Our Blog
-        </h1>
-        <p className="text-gray-600 max-w-xl mx-auto">
-          Stories, recipes, and tips from the world of beekeeping and
-          sustainable living
-        </p>
-      </header>
-
-      {/* Category tabs (visual only, like screenshot) */}
-      <div className="flex flex-wrap gap-3 justify-center mb-10 text-sm">
-        {["All Posts", "Beekeeping Stories", "Recipes & Wellness", "Environmental Tips"].map(
-          (tab) => (
-            <span
-              key={tab}
-              className={`px-4 py-2 rounded-full border ${
-                tab === "All Posts"
-                  ? "bg-white shadow-sm"
-                  : "bg-transparent text-gray-700"
-              }`}
-            >
-              {tab}
-            </span>
-          )
-        )}
-      </div>
-
-      {/* Featured Post */}
-      <div className="bg-white rounded-lg shadow-md grid md:grid-cols-2 gap-6 mb-16 p-6">
-        <Image
-          src={`https://picsum.photos/900/600?random=${featured.id}`}
-          alt="Featured blog"
-          width={900}
-          height={600}
-          className="rounded-lg object-cover w-full h-auto"
-          priority
-        />
-
-        <div className="flex flex-col justify-center">
-          <span className="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded w-fit">
-            Beekeeping Stories
+    <div>
+      <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
+            From our journal
           </span>
-
-          <p className="text-xs text-gray-500 mt-3">March 15, 2024</p>
-
-          <h2 className="text-2xl md:text-3xl font-semibold mt-2 mb-3 text-amber-900">
-            {featured.title}
-          </h2>
-
-          <p className="text-gray-600 mb-5">
-            {featured.body.slice(0, 140)}...
+          <h1 className="mt-3 font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+            Stories from the apiary
+          </h1>
+          <p className="mt-4 text-lg text-honey-brown-light/90">
+            Beekeeping notes, honey education and recipes from our own kitchen.
           </p>
+        </div>
+      </section>
 
-          <Link
-            href={`/blog/${featured.id}`}
-            className="inline-flex items-center gap-2 bg-amber-500 text-white px-4 py-2 rounded hover:bg-amber-600 w-fit"
-          >
-            Read More <span aria-hidden>→</span>
-          </Link>
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        {/* Featured post */}
+        <Link
+          href={`/blog/${featured.slug}`}
+          className="group grid grid-cols-1 gap-6 overflow-hidden rounded-2xl border border-honey-cream-dark bg-white shadow-sm transition-shadow hover:shadow-md md:grid-cols-2"
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-honey-cream-dark md:aspect-auto">
+            <Image
+              src={featured.coverImage}
+              alt={featured.title}
+              fill
+              priority
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-3 p-6 sm:p-10">
+            <span className="w-fit rounded-full bg-honey-amber/20 px-3 py-1 text-xs font-semibold text-honey-brown">
+              {featured.category}
+            </span>
+            <p className="text-xs text-honey-brown-light/60">
+              {formatDate(featured.date)} · {featured.readTime}
+            </p>
+            <h2 className="font-serif text-2xl font-semibold text-honey-brown sm:text-3xl">
+              {featured.title}
+            </h2>
+            <p className="text-honey-brown-light/90">{featured.excerpt}</p>
+            <span className="mt-2 inline-flex w-fit items-center gap-2 font-semibold text-honey-indigo">
+              Read more →
+            </span>
+          </div>
+        </Link>
+
+        {/* Recent posts */}
+        <h3 className="mt-16 font-serif text-2xl font-semibold text-honey-brown">
+          More from the journal
+        </h3>
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-honey-cream-dark bg-white shadow-sm transition-shadow hover:shadow-md"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-honey-cream-dark">
+                <Image
+                  src={post.coverImage}
+                  alt={post.title}
+                  fill
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col gap-2 p-5">
+                <span className="w-fit rounded-full bg-honey-amber/20 px-2.5 py-1 text-xs font-semibold text-honey-brown">
+                  {post.category}
+                </span>
+                <h4 className="font-serif text-lg font-semibold leading-snug text-honey-brown">
+                  {post.title}
+                </h4>
+                <p className="line-clamp-2 flex-1 text-sm text-honey-brown-light/90">
+                  {post.excerpt}
+                </p>
+                <p className="text-xs text-honey-brown-light/60">
+                  {formatDate(post.date)} · {post.readTime}
+                </p>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
 
-      {/* Recent Posts */}
-      <h3 className="text-2xl font-serif text-center mb-8 text-amber-900">
-        Recent Posts
-      </h3>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {recent.map((post) => (
-          <article
-            key={post.id}
-            className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition"
-          >
-            <Image
-              src={`https://picsum.photos/800/500?random=${post.id}`}
-              alt={post.title}
-              width={800}
-              height={500}
-              className="object-cover w-full h-[200px]"
-            />
-
-            <div className="p-4">
-              <span className="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded">
-                Recipes & Wellness
-              </span>
-
-              <p className="text-xs text-gray-500 mt-2">March 10, 2024</p>
-
-              <h4 className="font-semibold mt-2 mb-2 text-gray-900 line-clamp-2">
-                {post.title}
-              </h4>
-
-              <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                {post.body}
-              </p>
-
-              <Link
-                href={`/blog/${post.id}`}
-                className="text-amber-700 text-sm font-medium hover:underline"
-              >
-                Read More →
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {/* Newsletter section like screenshot */}
-      <div className="mt-20 text-center">
-        <h3 className="text-2xl font-serif text-amber-900">Never Miss a Post</h3>
-        <p className="text-sm text-gray-600 mt-2 max-w-md mx-auto">
-          Subscribe to our newsletter for the latest beekeeping tips, recipes,
-          and farm updates
-        </p>
-
-        <button className="mt-6 bg-amber-500 text-white px-5 py-2 rounded hover:bg-amber-600">
-          Subscribe Now
-        </button>
-      </div>
-    </section>
+      <NewsletterSignup />
+    </div>
   );
 }

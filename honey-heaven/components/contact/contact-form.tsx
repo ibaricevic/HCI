@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react"
-
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -15,81 +14,59 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-//import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { CheckCircle, Loader2 } from "lucide-react";
+import { contactSchema, contactSubjects, type ContactFormValues } from "@/lib/validation/contact";
 
-const subjects = [
-  { value: "general", label: "General Inquiry" },
-  { value: "order", label: "Order Question" },
-  { value: "tour", label: "Farm Tour Booking" },
-  { value: "workshop", label: "Workshop Booking" },
-  { value: "wholesale", label: "Wholesale Inquiry" },
-  { value: "other", label: "Other" },
-];
+function isContactSubject(value: string | null): value is ContactFormValues["subject"] {
+  return contactSubjects.some((s) => s.value === value);
+}
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const defaultSubject = searchParams.get("subject") || "general";
+  const paramSubject = searchParams.get("subject");
+  const defaultSubject = isContactSubject(paramSubject) ? paramSubject : "general";
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: defaultSubject,
-    message: "",
+  const [submitted, setSubmitted] = useState(false);
+
+  const form = useForm<ContactFormValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: { name: "", email: "", subject: defaultSubject, message: "" },
   });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  function onSubmit() {
+    return new Promise<void>((resolve) => {
+      window.setTimeout(() => {
+        setSubmitted(true);
+        resolve();
+      }, 600);
+    });
+  }
 
-  const handleSubjectChange = (value: string) => {
-    setFormData((prev) => ({ ...prev, subject: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("loading");
-    setErrorMessage("");
-
-    {/* try {
-      const supabase = getSupabaseBrowserClient();
-      
-      const { error } = await supabase.from("contact_messages").insert({
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      });
-
-      if (error) throw error;
-
-      setStatus("success");
-      setFormData({ name: "", email: "", subject: "general", message: "" });
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage("Something went wrong. Please try again or email us directly.");
-    } */}
-  };
-
-  if (status === "success") {
+  if (submitted) {
     return (
-      <div className="rounded-lg bg-green-50 p-8 text-center">
-        <CheckCircle className="mx-auto h-12 w-12 text-green-600" />
-        <h3 className="mt-4 font-serif text-xl font-semibold text-green-800">
+      <div className="rounded-lg bg-honey-teal/15 p-8 text-center">
+        <CheckCircle className="mx-auto h-12 w-12 text-honey-teal-dark" />
+        <h3 className="mt-4 font-serif text-xl font-semibold text-honey-brown">
           Message Sent!
         </h3>
-        <p className="mt-2 text-green-700">
+        <p className="mt-2 text-honey-brown-light/90">
           Thank you for reaching out. We&apos;ll get back to you within 24 hours.
         </p>
         <Button
           variant="outline"
           className="mt-6 bg-transparent"
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            form.reset();
+            setSubmitted(false);
+          }}
         >
           Send Another Message
         </Button>
@@ -98,78 +75,92 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="name">Name</Label>
-          <Input
-            id="name"
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <FormField
+            control={form.control}
             name="name"
-            placeholder="Your name"
-            value={formData.name}
-            onChange={handleChange}
-            required
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Name</FormLabel>
+                <FormControl>
+                  <Input placeholder="Your name" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
+          <FormField
+            control={form.control}
             name="email"
-            type="email"
-            placeholder="your@email.com"
-            value={formData.email}
-            onChange={handleChange}
-            required
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input type="email" placeholder="your@email.com" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
           />
         </div>
-      </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="subject">Subject</Label>
-        <Select value={formData.subject} onValueChange={handleSubjectChange}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select a subject" />
-          </SelectTrigger>
-          <SelectContent>
-            {subjects.map((subject) => (
-              <SelectItem key={subject.value} value={subject.value}>
-                {subject.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="message">Message</Label>
-        <Textarea
-          id="message"
-          name="message"
-          placeholder="How can we help you?"
-          value={formData.message}
-          onChange={handleChange}
-          rows={6}
-          required
+        <FormField
+          control={form.control}
+          name="subject"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Subject</FormLabel>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a subject" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {contactSubjects.map((subject) => (
+                    <SelectItem key={subject.value} value={subject.value}>
+                      {subject.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
         />
-      </div>
 
-      {status === "error" && (
-        <div className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
-          {errorMessage}
-        </div>
-      )}
+        <FormField
+          control={form.control}
+          name="message"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Message</FormLabel>
+              <FormControl>
+                <Textarea placeholder="How can we help you?" rows={6} {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-      <Button type="submit" size="lg" disabled={status === "loading"} className="w-full sm:w-auto">
-        {status === "loading" ? (
-          <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Sending...
-          </>
-        ) : (
-          "Send Message"
-        )}
-      </Button>
-    </form>
+        <Button
+          type="submit"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+          className="w-full sm:w-auto"
+        >
+          {form.formState.isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            "Send Message"
+          )}
+        </Button>
+      </form>
+    </Form>
   );
 }
