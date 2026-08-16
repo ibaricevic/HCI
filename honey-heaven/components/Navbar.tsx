@@ -4,7 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { toast } from "sonner";
 import CartBadge from "@/components/cart/CartBadge";
+import { useAuthUser, clearAuthUser } from "@/lib/auth";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
@@ -18,6 +20,13 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const user = useAuthUser();
+
+  function handleLogout() {
+    clearAuthUser();
+    toast.success("You've been logged out.");
+    closeMenu();
+  }
 
   // Subtle shadow once the page has scrolled, per the mockup.
   useEffect(() => {
@@ -69,18 +78,38 @@ export default function Navbar() {
         {/* Far right: auth + cart (desktop) */}
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <CartBadge />
-          <Link
-            href="/login"
-            className="text-sm text-white/80 transition-colors hover:text-white"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-lg bg-honey-indigo px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
-          >
-            Sign up
-          </Link>
+          {user ? (
+            <>
+              <Link
+                href="/account"
+                className="text-sm text-white/90 transition-colors hover:text-white"
+              >
+                Hi, {user.name.split(" ")[0]}
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="text-sm text-white/80 transition-colors hover:text-white"
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm text-white/80 transition-colors hover:text-white"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="rounded-lg bg-honey-indigo px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
+              >
+                Sign up
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile: cart + hamburger */}
@@ -113,20 +142,41 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-4">
-              <Link
-                href="/login"
-                onClick={closeMenu}
-                className="py-2 text-center text-sm text-white/80 hover:text-white"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/signup"
-                onClick={closeMenu}
-                className="rounded-lg bg-honey-indigo px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-honey-indigo/90"
-              >
-                Sign up
-              </Link>
+              {user ? (
+                <>
+                  <Link
+                    href="/account"
+                    onClick={closeMenu}
+                    className="py-2 text-center text-sm text-white/90 hover:text-white"
+                  >
+                    Hi, {user.name.split(" ")[0]}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="rounded-lg border border-white/20 px-5 py-2.5 text-center text-sm font-semibold text-white/90 hover:bg-white/5"
+                  >
+                    Log out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    onClick={closeMenu}
+                    className="py-2 text-center text-sm text-white/80 hover:text-white"
+                  >
+                    Log in
+                  </Link>
+                  <Link
+                    href="/signup"
+                    onClick={closeMenu}
+                    className="rounded-lg bg-honey-indigo px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-honey-indigo/90"
+                  >
+                    Sign up
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
