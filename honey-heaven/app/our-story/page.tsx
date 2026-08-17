@@ -3,7 +3,7 @@ import Image from "next/image";
 import Timeline from "@/components/our-story/Timeline";
 import SectionHeading from "@/components/common/SectionHeading";
 import Reveal from "@/components/common/Reveal";
-import ApiaryVideo from "@/components/our-story/ApiaryVideo";
+import ClickToPlayVideo from "@/components/common/ClickToPlayVideo";
 import { Home, FlaskConical, Compass } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -108,7 +108,11 @@ export default function OurStoryPage() {
           description="A short look at what a normal working day with the hives actually looks like."
         />
         <div className="mt-8">
-          <ApiaryVideo />
+          <ClickToPlayVideo
+            src="/videos/day-at-the-apiary.mp4"
+            poster="/images/farm/beekeeper-family.jpg"
+            label="Watch the video"
+          />
         </div>
       </section>
 

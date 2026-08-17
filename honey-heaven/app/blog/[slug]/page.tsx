@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CalendarDays, Clock, ArrowLeft } from "lucide-react";
 import ShareButton from "@/components/shareButton";
 import Reveal from "@/components/common/Reveal";
+import ClickToPlayVideo from "@/components/common/ClickToPlayVideo";
 import { blogPosts, getBlogPostBySlug, getRelatedPosts } from "@/lib/data/blog";
 
 export function generateStaticParams() {
@@ -98,6 +99,19 @@ export default async function BlogPostPage({
         {post.content.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
+        {post.video && (
+          <figure className="my-2">
+            <ClickToPlayVideo
+              src={post.video.src}
+              poster={post.video.poster}
+              posterAlt={post.video.caption}
+              label="Watch the video"
+            />
+            <figcaption className="mt-2 text-sm text-honey-brown-light/85">
+              {post.video.caption}
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       <div className="mt-10 rounded-2xl border border-honey-brown/10 bg-white p-6">

@@ -87,6 +87,13 @@ export interface BlogPost {
   date: string; // ISO date string
   coverImage: string;
   readTime: string; // e.g. "4 min read"
+  /** Optional embedded video (real footage), rendered after the first
+   * paragraph on the post detail page. Click-to-play, never autoplayed. */
+  video?: {
+    src: string;
+    poster: string;
+    caption: string;
+  };
 }
 
 export interface Testimonial {

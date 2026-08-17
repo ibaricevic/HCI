@@ -30,6 +30,11 @@ export const blogPosts: BlogPost[] = [
     date: "2026-04-18",
     readTime: "6 min read",
     coverImage: "/images/blog/a-year-in-the-apiary.jpg",
+    video: {
+      src: "/videos/day-at-the-apiary.mp4",
+      poster: "/images/farm/beekeeper-family.jpg",
+      caption: "A short look at the family working the hives, filmed at the home apiary.",
+    },
     content: [
       "People who visit us in July, jars of Acacia Honey in hand, sometimes assume beekeeping is a summer job. In reality the harvest is maybe six weeks of a year that never really has an off season — just different kinds of work.",
       "Spring starts the moment the almond and cherry blossoms open. We're inspecting every hive for how the colony survived winter, checking the queen is laying well, and adding supers — the boxes bees fill with honey — before the acacia bloom hits, because if you're late, you miss the flow entirely.",
