@@ -24,7 +24,7 @@
   --popover-foreground: #2a1c10;
 
   /* Primary CTA = indigo, tying body buttons back to the navbar "Sign up" button */
-  --primary: #6c63ff;
+  --primary: #5850ec;
   --primary-foreground: #ffffff;
 
   /* Secondary = soft teal, from the logo's wings, used sparingly */
@@ -43,7 +43,7 @@
 
   --border: #e7d6b8;
   --input: #e2d0ae;
-  --ring: #6c63ff;
+  --ring: #5850ec;
 
   /* Literal brand colors, for one-off use outside the semantic roles above */
   --color-honey-amber: #d9a441;
@@ -55,7 +55,7 @@
   --color-honey-cream-dark: #fbf3e1;
   --color-honey-teal: #a8d8d0;
   --color-honey-teal-dark: #6fafa3;
-  --color-honey-indigo: #6c63ff;
+  --color-honey-indigo: #5850ec;
   --color-honey-navy: #1a2036;
   --color-honey-navy-light: #262d48;
 

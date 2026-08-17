@@ -11,7 +11,7 @@ colors:
   honey-cream-dark: "#FBF3E1"
   honey-teal: "#A8D8D0"
   honey-teal-dark: "#6FAFA3"
-  honey-indigo: "#6C63FF"
+  honey-indigo: "#5850EC"
   honey-navy: "#1A2036"
   honey-navy-light: "#262D48"
 typography:
@@ -72,7 +72,7 @@ The system stays warm and family-run rather than corporate: real photography of 
 Warm honey palette carried at page scale — amber and gold read as material (jar, wax, hex-fill), navy reads as structural ground (nav, footer, dark section breaks), cream reads as the paper the story is printed on.
 
 ### Primary
-- **Honey Indigo** (`#6C63FF`): every primary call-to-action — Add to Cart, Place Order, Subscribe, Sign up. Reserved exclusively for actionable buttons/links so it stays legible as "the thing to click."
+- **Honey Indigo** (`#5850EC`): every primary call-to-action — Add to Cart, Place Order, Subscribe, Sign up. Reserved exclusively for actionable buttons/links so it stays legible as "the thing to click."
 
 ### Secondary
 - **Honey Amber** (`#D9A441`) / **Honey Gold** (`#F2B705`): hex-tile fills behind icons, badge backgrounds, hero accents. The literal color of the product.

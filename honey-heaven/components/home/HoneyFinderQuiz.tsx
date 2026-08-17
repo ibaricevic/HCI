@@ -63,7 +63,11 @@ export default function HoneyFinderQuiz() {
               {!isDone ? (
                 <div>
                   <div className="mb-6 flex items-center gap-3">
-                    <Progress value={progress} className="h-1.5" />
+                    <Progress
+                      value={progress}
+                      className="h-1.5"
+                      aria-label={`Quiz progress: question ${Math.min(step + 1, quizQuestions.length)} of ${quizQuestions.length}`}
+                    />
                     <span className="batch-stamp shrink-0 text-xs font-medium text-honey-brown-light/85">
                       {Math.min(step + 1, quizQuestions.length)} / {quizQuestions.length}
                     </span>
