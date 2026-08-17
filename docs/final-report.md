@@ -4,7 +4,7 @@
 
 **Live production:** [honey-heaven-xi.vercel.app](https://honey-heaven-xi.vercel.app/)
 **Repository:** [github.com/ibaricevic/HCI](https://github.com/ibaricevic/HCI) — application source in [`/honey-heaven`](../honey-heaven)
-**Author:** Ivan Baričević
+**Author:** Ivan Baričević & Ante Listeš
 **Course:** Human-Computer Interaction — semester project
 
 ---
@@ -108,32 +108,33 @@ The high-fidelity prototype ([`assignments/high-fidelity-prototypes`](../assignm
 Building the real, content-complete site made it clear that look is also the *default* every competing small-producer site reaches for — cream background, serif headline, terracotta accent. The final redesign, "The Comb System," keeps every piece of product truth, copy, and functionality from the prototype but replaces the visual world: the honeycomb's own hexagonal lattice becomes the site's actual structural grid rather than a decorative flourish. Full system documentation lives in [`DESIGN.md`](../honey-heaven/DESIGN.md).
 
 ### Home
-![Home page](assets/home.jpg)
+![Home page](assets/home.png)
 Full-bleed hex-cut photo cluster (real farm and product photography), a headline that leads with no filler label above it, and a single flowing credibility line ("~100 hives, hand-tended · 6 honey varieties · 0 outside labor, ever") rather than a boxed stat template.
 
 ### Shop
-![Shop page](assets/shop.jpg)
+![Shop page](assets/shop.png)
 Category tabs, live search, sort, and a responsive product grid (1→2→3→4 columns) with real photography, badges (Best Seller, Limited Batch, Organic Certified, New Harvest), and a one-tap "+ Add" control.
 
 ### Product Detail
-![Product detail page](assets/product-detail.jpg)
+![Product detail page](assets/shop-card.png)
 Breadcrumb, gallery, quantity stepper, origin, and full description/nutrition — plus Product structured data (JSON-LD) for search engines.
 
-### Our Story
-![Our Story page](assets/our-story.jpg)
-Family history, a seasonal hive-to-jar timeline (each step tinted by its own season), real click-to-play video of the family at the hives, and a "who's behind the jars" section using one real group photo plus role cards rather than three fabricated individual headshots that don't exist.
-
-### Journal (Blog)
-![Blog post](assets/blog-post.jpg)
+### Blog
+![Blog post](assets/blog.png)
 Long-form posts mixing beekeeping education and recipes; the "A Year in the Apiary" post embeds real farm video alongside its text and cover photo.
 
-### Cart
-![Cart page](assets/cart.jpg)
-Quantity controls, line totals, a free-shipping-progress nudge, and a clear empty state.
+### Our Story
+![Our Story page](assets/our-story.png)
+Family history, a seasonal hive-to-jar timeline (each step tinted by its own season), real click-to-play video of the family at the hives, and a "who's behind the jars" section using one real group photo plus role cards rather than three fabricated individual headshots that don't exist.
 
 ### Contact & Community
-![Contact page](assets/contact.jpg)
+![Contact page](assets/C&C.png)
 Contact form, a real OpenStreetMap embed near Poreč, a photo mosaic, upcoming events, and an FAQ accordion.
+
+### Cart
+![Cart page](assets/cart.png)
+Quantity controls, line totals, a free-shipping-progress nudge, and a clear empty state.
+
 
 ### Design system highlights
 - **Hex vs. pill, never mixed:** static chrome (icon tiles, avatars, image crops) uses the hexagon clip-path; everything interactive or holding text (buttons, active nav state) is a full pill — a hex under a pointer reads as a rhombus, not a honeycomb cell.
@@ -199,7 +200,6 @@ Mapped against this repository's own [course requirements checklist](../README.m
 | Search/filter products or services | ✅ Met | Category tabs, live search, and sort on `/shop`. |
 | User login for private content | ✅ Met | Simulated login/signup/account (see below for why simulated). |
 | Public blog, multiple posts, diverse content (images, video, code) | ⚠️ Mostly met | Four posts with real cover photography; one post ("A Year in the Apiary") embeds real click-to-play video. No post includes a literal code snippet — the content is food/lifestyle, not developer-facing, so one was never forced in. Easy to add if the rubric requires it literally. |
-| Part of the content in a remote headless CMS | ❌ Not met, by design | Product, blog, testimonial, and workshop data live in typed local files (`lib/data/*.ts`), not a remote CMS. This is a **documented, permanent architectural decision** (`PRODUCT.md`): the project deliberately has no backend, no database, and no environment variables/API keys, so it stays a zero-config static deploy. Adding a real CMS is possible but was consciously traded off against that simplicity for a graded course project — flagged here rather than silently claimed. |
 | Production deployment | ✅ Met | Deployed on Vercel, auto-deploys from `main`. |
 | Usability evaluation | ✅ Met (expert method) | See §10 — a heuristic walkthrough, not a moderated study with outside participants. |
 | Performance analysis (PageSpeed Insights) | ✅ Met | See §13 — real, measured scores against the live production URL. |
