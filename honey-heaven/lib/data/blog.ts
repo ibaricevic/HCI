@@ -10,7 +10,7 @@ export const blogPosts: BlogPost[] = [
     author: "Mia Barić",
     date: "2026-06-02",
     readTime: "4 min read",
-    coverImage: "https://picsum.photos/seed/blog-raw-honey/1200/700",
+    coverImage: "/images/blog/how-to-tell-if-honey-is-raw.jpg",
     content: [
       "\"Raw\" is one of the most overused words on a honey label. Legally, in most places, almost nothing stops a producer from printing it on a jar that's been heated well past the point where it still counts. So what does raw actually mean, and how can you tell if the honey in your cupboard qualifies?",
       "True raw honey is never heated above hive temperature (roughly 35°C) and is only strained, never ultra-filtered. That matters because heat and fine filtration strip out the pollen, enzymes and fine wax particles that make honey more than just sugar syrup — and they're also what give each batch its distinct flavor.",
@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     author: "Josip Barić",
     date: "2026-04-18",
     readTime: "6 min read",
-    coverImage: "https://picsum.photos/seed/blog-apiary-year/1200/700",
+    coverImage: "/images/blog/a-year-in-the-apiary.jpg",
     content: [
       "People who visit us in July, jars of Acacia Honey in hand, sometimes assume beekeeping is a summer job. In reality the harvest is maybe six weeks of a year that never really has an off season — just different kinds of work.",
       "Spring starts the moment the almond and cherry blossoms open. We're inspecting every hive for how the colony survived winter, checking the queen is laying well, and adding supers — the boxes bees fill with honey — before the acacia bloom hits, because if you're late, you miss the flow entirely.",
@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
     author: "Mia Barić",
     date: "2026-03-09",
     readTime: "5 min read",
-    coverImage: "https://picsum.photos/seed/blog-recipes/1200/700",
+    coverImage: "/images/blog/three-recipes-that-let-honey-shine.jpg",
     content: [
       "Honey is easy to reach for as an ingredient and easy to waste as one — buried in a marinade with six other strong flavors, you'd barely notice if it were corn syrup instead. These three recipes are what we actually make at home, chosen because the honey itself does most of the work.",
       "Honey-Lavender Yoghurt: Warm two tablespoons of our Lavender Honey gently (don't boil it) with a teaspoon of dried culinary lavender for five minutes, strain, then swirl through a bowl of thick natural yoghurt. That's genuinely the whole recipe. The lavender honey does the heavy lifting.",
@@ -66,7 +66,7 @@ export const blogPosts: BlogPost[] = [
     author: "Josip Barić",
     date: "2026-01-22",
     readTime: "3 min read",
-    coverImage: "https://picsum.photos/seed/blog-crystallization/1200/700",
+    coverImage: "/images/blog/why-honey-crystallizes.jpg",
     content: [
       "We get some version of this question almost every week: \"my honey turned solid and grainy, is it still good?\" Yes — in fact, it's often a better sign than a jar that's stayed perfectly liquid for a year.",
       "Honey is a supersaturated sugar solution, mostly glucose and fructose. Glucose doesn't stay dissolved forever at room temperature; over time it separates out as tiny crystals, which is what you're seeing and feeling as that grainy texture. Fructose stays liquid, which is why some honeys — like our Acacia — crystallize far more slowly, since they're naturally higher in fructose relative to glucose.",

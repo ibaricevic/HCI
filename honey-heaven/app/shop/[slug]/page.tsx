@@ -44,8 +44,11 @@ export async function generateMetadata({
   if (!product) return { title: "Product not found" };
 
   return {
-    title: product.name,
-    description: product.shortDescription,
+    title: `${product.name} — €${product.price.toFixed(2)}`,
+    description: `${product.shortDescription} ${product.origin}.`,
+    openGraph: {
+      images: [{ url: product.images[0] }],
+    },
   };
 }
 
@@ -60,8 +63,30 @@ export default async function ProductDetailPage({
 
   const related = getRelatedProducts(product);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDescription,
+    image: product.images.map((src) => `https://honey-heaven-xi.vercel.app${src}`),
+    brand: { "@type": "Brand", name: "Honey Heaven" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "EUR",
+      price: product.price,
+      availability: product.inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      url: `https://honey-heaven-xi.vercel.app/shop/${product.slug}`,
+    },
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -98,15 +123,15 @@ export default async function ProductDetailPage({
             </div>
           )}
 
-          <h1 className="font-serif text-3xl font-bold text-honey-brown sm:text-4xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-honey-brown sm:text-4xl">
             {product.name}
           </h1>
 
           <div className="flex items-center gap-3">
-            <span className="font-serif text-2xl font-semibold text-honey-brown">
+            <span className="tabular-nums font-display text-2xl font-semibold text-honey-brown">
               €{product.price.toFixed(2)}
             </span>
-            <span className="text-sm text-honey-brown-light/70">{product.weight}</span>
+            <span className="batch-stamp text-sm text-honey-brown-light/85">{product.weight}</span>
           </div>
 
           <p className="text-base text-honey-brown-light/90">{product.shortDescription}</p>
@@ -118,9 +143,9 @@ export default async function ProductDetailPage({
 
           <AddToCartPanel product={product} />
 
-          <div className="mt-2 flex flex-col gap-4 border-t border-honey-cream-dark pt-6">
+          <div className="mt-2 flex flex-col gap-4 border-t border-honey-brown/10 pt-6">
             <div>
-              <h2 className="font-serif text-lg font-semibold text-honey-brown">
+              <h2 className="font-display text-lg font-semibold text-honey-brown">
                 Description
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-honey-brown-light/90">
@@ -129,7 +154,7 @@ export default async function ProductDetailPage({
             </div>
             {product.nutrition && (
               <div>
-                <h2 className="font-serif text-lg font-semibold text-honey-brown">
+                <h2 className="font-display text-lg font-semibold text-honey-brown">
                   Nutrition &amp; Usage
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-honey-brown-light/90">

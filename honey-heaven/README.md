@@ -8,7 +8,7 @@ A family-run apiary e-commerce site for **Honey Heaven**, a fictional Croatian h
 - [Getting Started](#getting-started)
 - [Route List](#route-list)
 - [Project Structure](#project-structure)
-- [Placeholder Images to Replace](#placeholder-images-to-replace)
+- [Image & Video Assets](#image--video-assets)
 - [Environment Variables](#environment-variables)
 - [Deployment](#deployment)
 
@@ -37,7 +37,7 @@ All content is realistic, hand-written copy — no Lorem Ipsum. There's no backe
 - [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) for every form (contact, booking, checkout, login, signup)
 - [Embla Carousel](https://www.embla-carousel.com/) for the product/testimonial rows
 - [Sonner](https://sonner.emilkowal.ski/) for toast notifications
-- [Fraunces](https://fonts.google.com/specimen/Fraunces) (headings) + [Inter](https://fonts.google.com/specimen/Inter) (body) via `next/font`
+- [Unbounded](https://fonts.google.com/specimen/Unbounded) (display/headings) + [Manrope](https://fonts.google.com/specimen/Manrope) (body) + [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (batch/tabular labels) via `next/font` — see `DESIGN.md` for the full visual system ("The Comb System")
 
 ## Getting Started
 
@@ -95,23 +95,24 @@ lib/
   auth.ts, orders.ts       Mock auth / order persistence (localStorage, useSyncExternalStore)
 ```
 
-## Placeholder Images to Replace
+## Image & Video Assets
 
-All images are [picsum.photos](https://picsum.photos) placeholders (random stock photos, seeded so they stay stable across builds) — **replace these with real photography before final submission.** Everything is referenced from `lib/data/*.ts` or the page file noted below, so swapping a URL there is enough.
+All photography is real (sourced from `images_videos/` at the repo root, copied into `public/images/`) — no `picsum.photos` or other placeholder service remains anywhere in the codebase.
 
-| Area                              | File                             | What's needed                                                                 |
+| Area                              | Source                              | Notes                                                                 |
 | ----------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
-| **Product photos** (26 images, 2 per product) | `lib/data/products.ts`               | Real product shots for all 13 products — jars/packaging on a plain or rustic background |
-| Hero banner                        | `components/home/Hero.tsx`           | A hero-worthy shot: hive frame, jars in golden light, or the apiary itself      |
-| About teaser                       | `components/home/AboutTeaser.tsx`    | The family working at the hives                                                |
-| Our Story — history photo          | `app/our-story/page.tsx`             | An old hive box / early apiary photo                                           |
-| Our Story — family portraits (3)   | `app/our-story/page.tsx`             | Headshots of Josip, Mia and Petra Barić (or your real team)                    |
-| Testimonial avatars (6)            | `lib/data/testimonials.ts`           | Customer headshots (or remove photos and use initials instead)                 |
-| Blog cover images (4)              | `lib/data/blog.ts`                   | One cover image per post, matching its topic                                   |
-| Contact — Instagram grid (6)       | `app/contact/page.tsx`               | Real Instagram post images, or wire up a real Instagram feed embed             |
-| Contact — map                      | `app/contact/page.tsx`               | Currently a real OpenStreetMap embed centered near Poreč — update the `bbox`/`marker` coordinates once you have a real address |
+| Product photos                     | `public/images/products/`            | One real photo per product (13). Two source images depicting a different fictional brand's packaging ("Sunhaven Family Farm", "Wellnuc") were intentionally excluded and are **not** in this repo — don't reintroduce them if re-sourcing images_videos/ later. |
+| Hero, About teaser, Our Story      | `public/images/farm/`                | The family at the hives (`beekeeper-family.jpg`) and a honey-texture close-up (`honey-texture.jpg`), reused across Home/Our Story/Contact/Blog as appropriate. |
+| Our Story — "meet the family"      | `app/our-story/page.tsx`             | No individual headshots exist, so this section shows one real group photo plus role cards (name/role/bio) rather than three fabricated portraits. |
+| Testimonial avatars                | `components/home/TestimonialCarousel.tsx` | No real customer photos exist — rendered as hex initials badges instead of headshots. |
+| Blog cover images (4)              | `public/images/blog/`                | Matched by topic to each post's content. |
+| Contact — photo mosaic             | `app/contact/page.tsx`               | A small mosaic of real farm/product photography, explicitly framed as "a few of our own favorites" rather than a live Instagram feed (no API key, per the no-backend constraint). |
+| Contact — map                      | `app/contact/page.tsx`               | A real OpenStreetMap embed centered near Poreč — update the `bbox`/`marker` coordinates once you have a real address. |
+| Farm video                         | `public/videos/day-at-the-apiary.mp4` | ~23MB — click-to-play behind a poster image (`components/our-story/ApiaryVideo.tsx`) on Our Story. Must never be set to autoplay/preload; it would badly hurt page load. |
 
-Logos (`public/hh-logo.png`, `hh-logo-tt.png`, `hh-logo-w-txt.png`, `hh-icon.png`) are the real provided brand assets and don't need replacing.
+Logos (`public/hh-logo.png`, `hh-logo-tt.png`, `hh-logo-w-txt.png`, `hh-icon.png`) are the real provided brand assets.
+
+See `DESIGN.md` for the full visual system this imagery supports.
 
 ## Environment Variables
 

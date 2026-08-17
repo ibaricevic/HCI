@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function CheckoutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+      <h1 className="font-display text-4xl font-bold text-honey-brown sm:text-5xl">
         Checkout
       </h1>
       <div className="mt-10">

@@ -26,7 +26,7 @@ export default function ShareButton() {
 
   return (
     <button
-      className="inline-flex items-center gap-1.5 rounded-lg border border-honey-cream-dark px-3 py-1.5 text-honey-brown transition-colors hover:bg-honey-cream"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-honey-brown/10 px-3 py-1.5 text-honey-brown transition-colors hover:bg-honey-cream"
       onClick={handleShare}
       type="button"
     >

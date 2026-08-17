@@ -18,8 +18,10 @@ export default function GlobalError({
 
   return (
     <div className="honeycomb-bg flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center gap-4 bg-honey-cream-dark px-4 text-center">
-      <TriangleAlert className="h-12 w-12 text-honey-brown-light/40" aria-hidden="true" />
-      <h1 className="font-serif text-3xl font-bold text-honey-brown sm:text-4xl">
+      <span className="clip-hex flex h-16 w-16 items-center justify-center bg-destructive/10">
+        <TriangleAlert className="h-7 w-7 text-destructive" aria-hidden="true" />
+      </span>
+      <h1 className="font-display text-3xl font-bold text-honey-brown sm:text-4xl">
         Something went wrong
       </h1>
       <p className="max-w-sm text-honey-brown-light/80">
@@ -30,13 +32,13 @@ export default function GlobalError({
         <button
           type="button"
           onClick={reset}
-          className="rounded-lg bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
+          className="rounded-full bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
         >
           Try Again
         </button>
         <Link
           href="/"
-          className="rounded-lg border-2 border-honey-brown/20 bg-white/60 px-6 py-3 text-sm font-semibold text-honey-brown transition-colors hover:bg-white"
+          className="rounded-full border-2 border-honey-brown/20 bg-white/60 px-6 py-3 text-sm font-semibold text-honey-brown transition-colors hover:bg-white"
         >
           Back to Home
         </Link>

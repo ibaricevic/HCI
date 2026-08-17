@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 /*
-  Honey Heaven brand theme.
-  Semantic tokens (background/foreground/primary/...) follow the shadcn/ui
-  convention so every component in components/ui/* picks these up automatically.
-  Literal --color-honey-* tokens are exposed too, for spots that want the exact
-  brand hue rather than the semantic role (e.g. a decorative teal dot).
+  Honey Heaven brand theme — "The Comb System".
+  The hive's own hexagonal lattice is the site's structural grid, not a
+  decorative motif: product tiles, image crops and section modules are
+  hex-cut, hard-edged, and unapologetically geometric. Semantic tokens
+  (background/foreground/primary/...) follow the shadcn/ui convention so
+  every component in components/ui/* picks these up automatically. Literal
+  --color-honey-* tokens are exposed too, for spots that want the exact
+  brand hue rather than the semantic role.
 */
 
 :root {
@@ -13,12 +16,12 @@
 
   /* Warm honey palette */
   --background: #fff8ec;
-  --foreground: #4a3222;
+  --foreground: #2a1c10;
 
   --card: #ffffff;
-  --card-foreground: #4a3222;
+  --card-foreground: #2a1c10;
   --popover: #ffffff;
-  --popover-foreground: #4a3222;
+  --popover-foreground: #2a1c10;
 
   /* Primary CTA = indigo, tying body buttons back to the navbar "Sign up" button */
   --primary: #6c63ff;
@@ -46,15 +49,21 @@
   --color-honey-amber: #d9a441;
   --color-honey-gold: #f2b705;
   --color-honey-dark: #e8a33d;
-  --color-honey-brown: #4a3222;
+  --color-honey-brown: #2a1c10;
   --color-honey-brown-light: #6b4226;
   --color-honey-cream: #fff8ec;
   --color-honey-cream-dark: #fbf3e1;
   --color-honey-teal: #a8d8d0;
   --color-honey-teal-dark: #6fafa3;
   --color-honey-indigo: #6c63ff;
-  --color-honey-navy: #1e2536;
-  --color-honey-navy-light: #2a3348;
+  --color-honey-navy: #1a2036;
+  --color-honey-navy-light: #262d48;
+
+  /* Seasonal accents for the hive-to-jar timeline's light shift */
+  --season-spring: #9cb86e;
+  --season-summer: #e8a33d;
+  --season-late-summer: #b5651d;
+  --season-year-round: #6fafa3;
 }
 
 @theme inline {
@@ -91,32 +100,150 @@
   --color-honey-navy: var(--color-honey-navy);
   --color-honey-navy-light: var(--color-honey-navy-light);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-unbounded);
+  /* Back-compat alias: pre-redesign markup used `font-serif` for headings.
+     Both utilities resolve to the same display face during the transition. */
+  --font-serif: var(--font-unbounded);
+  --font-mono: var(--font-jetbrains);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-hex-in: hex-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--color-honey-cream);
+  color: var(--color-honey-brown);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
+  letter-spacing: -0.01em;
 }
 
-/* Subtle honeycomb texture accent for section backgrounds. Low-opacity SVG,
-   tiled — echoes the honeycomb motif in the logo. Apply alongside a
-   background color, e.g. <section class="relative bg-honey-cream-dark honeycomb-bg"> */
+/* ---------------------------------------------------------------------- */
+/* Hex structural language                                                */
+/* ---------------------------------------------------------------------- */
+
+/* Flat-top regular hexagon clip, used for photo cells, avatar badges and
+   icon tiles throughout the site. */
+.clip-hex {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/* A slightly taller hex for portrait-oriented crops (hero, product hero cell). */
+.clip-hex-tall {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Single flat-top hex outline, drawn as a border-image-free pseudo-shape via
+   an inset SVG background — used behind stat numbers / section markers. */
+.hex-frame {
+  position: relative;
+}
+.hex-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: currentColor;
+  opacity: 0.12;
+  z-index: -1;
+}
+
+/* Repeating honeycomb line pattern, used as a low-opacity section texture —
+   the structural grid made explicit rather than a soft background flourish. */
 .honeycomb-bg {
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='104'%20viewBox='0%200%2060%20104'%3E%3Cpath%20fill='none'%20stroke='%234A3222'%20stroke-opacity='0.14'%20stroke-width='1.5'%20d='M30%200L0%2017.3v34.6L30%2069.3l30-17.4V17.3L30%200zM30%2069.3v34.7M0%2051.9L-30%2069.3M60%2051.9l30%2017.4M0%2017.3L-30%200M60%2017.3l30-17.3'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 60px 104px;
+}
+
+.honeycomb-bg-light {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='104'%20viewBox='0%200%2060%20104'%3E%3Cpath%20fill='none'%20stroke='%23FFFFFF'%20stroke-opacity='0.08'%20stroke-width='1.5'%20d='M30%200L0%2017.3v34.6L30%2069.3l30-17.4V17.3L30%200zM30%2069.3v34.7M0%2051.9L-30%2069.3M60%2051.9l30%2017.4M0%2017.3L-30%200M60%2017.3l30-17.3'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 60px 104px;
+}
+
+/* Batch / lot stamp — tabular mono numerals, the tangible "packed by hand,
+   dated, numbered" authenticity signal named in the direction contract. */
+.batch-stamp {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Motion                                                                  */
+/* ---------------------------------------------------------------------- */
+
+@keyframes hex-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Cursor bee wing flutter — a fast, subtle flap, hinged at the body. */
+@keyframes bee-wing-flutter {
+  0%, 100% { transform: rotate(-18deg) scaleY(1); }
+  50% { transform: rotate(14deg) scaleY(0.82); }
+}
+.bee-wing {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: bee-wing-flutter 0.18s ease-in-out infinite;
+}
+.bee-wing-left {
+  animation-delay: 0.02s;
+}
+
+/* Reveal-on-scroll primitive driven by the useReveal hook: starts hidden,
+   animates in once .is-visible is toggled by IntersectionObserver. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+[data-reveal="scale"].is-visible {
+  transform: scale(1);
+}
+/* Directional variants for paired image/text layouts — the two halves
+   converge from opposite sides instead of repeating the same up-fade,
+   so a two-column split reads as one choreographed moment. */
+[data-reveal="left"] {
+  transform: translate3d(-2rem, 0, 0);
+}
+[data-reveal="left"].is-visible {
+  transform: translate3d(0, 0, 0);
+}
+[data-reveal="right"] {
+  transform: translate3d(2rem, 0, 0);
+}
+[data-reveal="right"].is-visible {
+  transform: translate3d(0, 0, 0);
 }
 
 /* Brand the parts the browser draws by default, so the page reads as
@@ -124,6 +251,11 @@ h1, h2, h3, h4, h5, h6 {
 ::selection {
   background-color: var(--color-honey-indigo);
   color: #ffffff;
+}
+
+input,
+textarea {
+  caret-color: var(--color-honey-indigo);
 }
 
 ::-webkit-scrollbar {
@@ -171,5 +303,9 @@ select:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

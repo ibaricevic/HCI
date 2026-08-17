@@ -35,7 +35,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw) as CartItem[];
+        // A cart saved before a past catalog/image change can carry an
+        // image URL next/image no longer considers valid (e.g. a remote
+        // host that's since been removed from next.config.ts), which
+        // throws and takes down the whole page. Repoint anything that
+        // isn't a local /images path to a safe local fallback rather than
+        // silently dropping the item and its quantity.
+        const sanitized = parsed.map((item) =>
+          typeof item.image === "string" && item.image.startsWith("/")
+            ? item
+            : { ...item, image: "/hh-logo.png" }
+        );
+        setItems(sanitized);
+      }
     } catch {
       // Corrupt/blocked storage — fall back to an empty cart silently.
     } finally {

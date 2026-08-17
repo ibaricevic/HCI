@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
 
 const shopLinks = [
   { href: "/shop?category=honey", label: "Honey Varieties" },
@@ -46,34 +47,36 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-honey-navy text-white">
+    <footer className="honeycomb-bg-light relative bg-honey-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <Image
-                src="/hh-logo-tt.png"
-                alt="Honey Heaven logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 object-contain"
-              />
-              <span className="font-serif text-lg font-bold tracking-wide">
+              <span className="clip-hex flex h-10 w-10 items-center justify-center bg-white/10">
+                <Image
+                  src="/hh-logo-tt.png"
+                  alt="Honey Heaven logo"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+              </span>
+              <span className="font-display text-base font-bold tracking-tight">
                 HONEY HEAVEN
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-white/70">
+            <p className="mt-4 max-w-xs text-sm text-white/60">
               A family apiary in Croatia, raising bees and bottling raw honey
               the slow way — one harvest at a time.
             </p>
-            <div className="mt-5 flex gap-4 text-lg">
+            <div className="mt-5 flex gap-3 text-base">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Honey Heaven on Instagram"
-                className="text-white/70 transition-colors hover:text-honey-dark"
+                className="clip-hex flex h-9 w-9 items-center justify-center bg-white/5 text-white/70 transition-colors hover:bg-honey-amber/20 hover:text-honey-amber"
               >
                 <FaInstagram />
               </a>
@@ -82,7 +85,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Honey Heaven on Facebook"
-                className="text-white/70 transition-colors hover:text-honey-dark"
+                className="clip-hex flex h-9 w-9 items-center justify-center bg-white/5 text-white/70 transition-colors hover:bg-honey-amber/20 hover:text-honey-amber"
               >
                 <FaFacebookF />
               </a>
@@ -91,7 +94,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Honey Heaven on YouTube"
-                className="text-white/70 transition-colors hover:text-honey-dark"
+                className="clip-hex flex h-9 w-9 items-center justify-center bg-white/5 text-white/70 transition-colors hover:bg-honey-amber/20 hover:text-honey-amber"
               >
                 <FaYoutube />
               </a>
@@ -107,10 +110,10 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-white/90">
+            <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-white/90">
               Newsletter
             </h3>
-            <p className="mt-4 text-sm text-white/70">
+            <p className="mt-4 text-sm text-white/60">
               Seasonal harvest news, recipes, and workshop dates — no spam.
             </p>
             <form onSubmit={handleSubscribe} className="mt-4 flex flex-col gap-2">
@@ -124,24 +127,25 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-honey-indigo focus:outline-none focus:ring-1 focus:ring-honey-indigo"
+                className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/55 focus:border-honey-indigo focus:outline-none focus:ring-1 focus:ring-honey-indigo"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-lg bg-honey-indigo px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90 disabled:opacity-60"
+                className="flex items-center justify-center gap-1.5 rounded-lg bg-honey-indigo px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90 disabled:opacity-60"
               >
                 {submitting ? "Subscribing…" : "Subscribe"}
+                {!submitting && <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />}
               </button>
             </form>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-xs text-white/50">
+          <p className="text-xs text-white/60" suppressHydrationWarning>
             © {new Date().getFullYear()} Honey Heaven Family Farm, Croatia. All rights reserved.
           </p>
-          <p className="text-xs text-white/50">Made with care in Istria 🐝</p>
+          <p className="text-xs text-white/60">Made with care in Istria 🐝</p>
         </div>
       </div>
     </footer>
@@ -157,7 +161,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-white/90">
+      <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-white/90">
         {title}
       </h3>
       <ul className="mt-4 space-y-2.5">
@@ -165,7 +169,7 @@ function FooterColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-white/70 transition-colors hover:text-white"
+              className="text-sm text-white/60 transition-colors hover:text-white"
             >
               {link.label}
             </Link>

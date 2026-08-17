@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Clock } from "lucide-react";
+import { CalendarDays, Clock, ArrowLeft } from "lucide-react";
 import ShareButton from "@/components/shareButton";
+import Reveal from "@/components/common/Reveal";
 import { blogPosts, getBlogPostBySlug, getRelatedPosts } from "@/lib/data/blog";
 
 export function generateStaticParams() {
@@ -22,6 +23,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    openGraph: { images: [{ url: post.coverImage }] },
   };
 }
 
@@ -46,11 +48,15 @@ export default async function BlogPostPage({
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link href="/blog" className="text-sm font-semibold text-honey-indigo hover:underline">
-        ← Back to Journal
+      <Link
+        href="/blog"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-honey-indigo hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to Journal
       </Link>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-honey-brown-light/70">
+      <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-honey-brown-light/85">
         <span className="rounded-full bg-honey-amber/20 px-2.5 py-1 text-xs font-semibold text-honey-brown">
           {post.category}
         </span>
@@ -66,13 +72,13 @@ export default async function BlogPostPage({
         <span>By {post.author}</span>
       </div>
 
-      <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-honey-brown sm:text-5xl">
+      <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-honey-brown sm:text-5xl">
         {post.title}
       </h1>
 
-      <hr className="my-6 border-honey-cream-dark" />
+      <hr className="my-6 border-honey-brown/10" />
 
-      <div className="flex items-center gap-3 text-sm text-honey-brown-light/70">
+      <div className="flex items-center gap-3 text-sm text-honey-brown-light/85">
         <span>Share:</span>
         <ShareButton />
       </div>
@@ -88,14 +94,14 @@ export default async function BlogPostPage({
         />
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 leading-relaxed text-honey-brown-light/90">
+      <div className="mt-8 flex flex-col gap-4 text-base leading-relaxed text-honey-brown-light/90">
         {post.content.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
         ))}
       </div>
 
-      <div className="mt-10 rounded-2xl border border-honey-cream-dark bg-white p-6">
-        <h2 className="font-serif text-lg font-semibold text-honey-brown">
+      <div className="mt-10 rounded-2xl border border-honey-brown/10 bg-white p-6">
+        <h2 className="font-display text-lg font-semibold text-honey-brown">
           About the Author
         </h2>
         <p className="mt-2 text-sm text-honey-brown-light/90">
@@ -107,34 +113,35 @@ export default async function BlogPostPage({
 
       {related.length > 0 && (
         <div className="mt-16">
-          <h3 className="font-serif text-2xl font-semibold text-honey-brown">
+          <h3 className="font-display text-2xl font-semibold text-honey-brown">
             Related Posts
           </h3>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((relatedPost) => (
-              <Link
-                key={relatedPost.slug}
-                href={`/blog/${relatedPost.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-honey-cream-dark bg-white shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-honey-cream-dark">
-                  <Image
-                    src={relatedPost.coverImage}
-                    alt={relatedPost.title}
-                    fill
-                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4">
-                  <span className="w-fit rounded-full bg-honey-amber/20 px-2.5 py-1 text-xs font-semibold text-honey-brown">
-                    {relatedPost.category}
-                  </span>
-                  <h4 className="mt-2 font-serif font-semibold leading-snug text-honey-brown">
-                    {relatedPost.title}
-                  </h4>
-                </div>
-              </Link>
+            {related.map((relatedPost, index) => (
+              <Reveal key={relatedPost.slug} delay={index * 80}>
+                <Link
+                  href={`/blog/${relatedPost.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-honey-brown/10 bg-white shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-honey-cream-dark">
+                    <Image
+                      src={relatedPost.coverImage}
+                      alt={relatedPost.title}
+                      fill
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <span className="w-fit rounded-full bg-honey-amber/20 px-2.5 py-1 text-xs font-semibold text-honey-brown">
+                      {relatedPost.category}
+                    </span>
+                    <h4 className="mt-2 font-display font-semibold leading-snug text-honey-brown">
+                      {relatedPost.title}
+                    </h4>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -143,7 +150,7 @@ export default async function BlogPostPage({
       <div className="mt-10 text-center">
         <Link
           href="/blog"
-          className="inline-block rounded-lg bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
+          className="inline-block rounded-full bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
         >
           View All Posts
         </Link>

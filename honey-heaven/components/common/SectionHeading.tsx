@@ -7,7 +7,7 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Consistent serif title + description used to open most sections. */
+/** Consistent display-face title + description used to open most sections. */
 export default function SectionHeading({
   title,
   description,
@@ -18,7 +18,7 @@ export default function SectionHeading({
 
   return (
     <div className={`flex max-w-2xl flex-col gap-3 ${alignment} ${className}`}>
-      <h2 className="font-serif text-3xl font-semibold text-honey-brown sm:text-4xl">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-honey-brown sm:text-4xl">
         {title}
       </h2>
       {description && (

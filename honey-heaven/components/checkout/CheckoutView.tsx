@@ -11,16 +11,16 @@ export default function CheckoutView() {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-honey-cream-dark py-24 text-center">
-        <p className="font-serif text-xl font-semibold text-honey-brown">
+      <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-honey-brown/10 py-24 text-center">
+        <p className="font-display text-xl font-semibold text-honey-brown">
           Your cart is empty
         </p>
-        <p className="text-sm text-honey-brown-light/70">
+        <p className="text-sm text-honey-brown-light/85">
           Add something to your cart before checking out.
         </p>
         <Link
           href="/shop"
-          className="rounded-lg bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
+          className="rounded-full bg-honey-indigo px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-honey-indigo/90"
         >
           Browse the Shop
         </Link>

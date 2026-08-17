@@ -17,7 +17,7 @@ export default function ProductGallery({
       <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-honey-cream-dark">
         <Image
           src={images[activeIndex]}
-          alt={name}
+          alt={`${name} — product photo`}
           fill
           priority
           sizes="(min-width: 1024px) 520px, 90vw"
@@ -34,10 +34,10 @@ export default function ProductGallery({
               aria-selected={index === activeIndex}
               aria-label={`Show image ${index + 1} of ${images.length}`}
               onClick={() => setActiveIndex(index)}
-              className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-colors ${
+              className={`clip-hex relative h-20 w-20 shrink-0 overflow-hidden transition-opacity ${
                 index === activeIndex
-                  ? "border-honey-indigo"
-                  : "border-transparent hover:border-honey-cream-dark"
+                  ? "opacity-100 ring-2 ring-honey-indigo"
+                  : "opacity-60 hover:opacity-100"
               }`}
             >
               <Image src={image} alt="" fill sizes="80px" className="object-cover" />

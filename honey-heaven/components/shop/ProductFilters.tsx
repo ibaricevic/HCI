@@ -64,7 +64,7 @@ export default function ProductFilters({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-honey-brown-light/50"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-honey-brown-light/75"
               aria-hidden="true"
             />
             <Input
@@ -92,7 +92,7 @@ export default function ProductFilters({
         </div>
       </div>
 
-      <p className="text-sm text-honey-brown-light/70">
+      <p className="text-sm text-honey-brown-light/85">
         {resultCount} {resultCount === 1 ? "product" : "products"}
       </p>
     </div>

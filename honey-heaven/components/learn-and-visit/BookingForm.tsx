@@ -61,8 +61,10 @@ export default function BookingForm() {
   if (submitted) {
     return (
       <div className="rounded-lg bg-honey-teal/15 p-8 text-center">
-        <CheckCircle className="mx-auto h-12 w-12 text-honey-teal-dark" />
-        <h3 className="mt-4 font-serif text-xl font-semibold text-honey-brown">
+        <span className="clip-hex mx-auto flex h-16 w-16 items-center justify-center bg-honey-teal/20">
+          <CheckCircle className="h-7 w-7 text-honey-teal-dark" aria-hidden="true" />
+        </span>
+        <h3 className="mt-4 font-display text-xl font-semibold text-honey-brown">
           Booking Requested!
         </h3>
         <p className="mt-2 text-honey-brown-light/90">

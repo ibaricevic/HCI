@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { Clock, Euro, CalendarDays } from "lucide-react";
+import { Clock, Euro, CalendarDays, Users, Wand2, Coffee, Baby } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Card, CardContent } from "@/components/ui/card";
 import SectionHeading from "@/components/common/SectionHeading";
+import Reveal from "@/components/common/Reveal";
 import BookingForm from "@/components/learn-and-visit/BookingForm";
 import { workshops } from "@/lib/data/workshops";
+import type { LucideIcon } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Learn & Visit",
+  title: "Learn & Visit — Farm Tours & Beekeeping Workshops",
   description:
     "Book a farm tour, beekeeping workshop or honey tasting at Honey Heaven in Istria, Croatia — plus everything you need to know before you visit.",
+};
+
+const WORKSHOP_ICONS: Record<string, LucideIcon> = {
+  "farm-apiary-tour": Users,
+  "beekeeping-for-beginners": Wand2,
+  "honey-tasting-experience": Coffee,
+  "kids-bee-discovery-day": Baby,
 };
 
 const faqs = [
@@ -56,7 +64,7 @@ export default function LearnAndVisitPage() {
       {/* Hero */}
       <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-honey-brown sm:text-5xl">
             Come see the hives for yourself
           </h1>
           <p className="mt-4 text-lg text-honey-brown-light/90">
@@ -73,32 +81,40 @@ export default function LearnAndVisitPage() {
           description="Every experience is led by a member of the family, in small groups."
         />
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {workshops.map((workshop) => (
-            <Card key={workshop.id}>
-              <CardContent className="p-6">
-                <h3 className="font-serif text-lg font-semibold text-honey-brown">
-                  {workshop.title}
-                </h3>
-                <p className="mt-2 text-sm text-honey-brown-light/90">
-                  {workshop.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-honey-brown-light/70">
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {workshop.duration}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Euro className="h-3.5 w-3.5" aria-hidden="true" />
-                    {workshop.price}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                    {workshop.schedule}
-                  </span>
+          {workshops.map((workshop, index) => {
+            const Icon = WORKSHOP_ICONS[workshop.id] ?? Users;
+            return (
+              <Reveal key={workshop.id} delay={index * 80}>
+                <div className="flex h-full flex-col gap-4 rounded-2xl border border-honey-brown/10 bg-white p-6 transition-shadow hover:shadow-md">
+                  <div className="clip-hex flex h-12 w-12 items-center justify-center bg-honey-amber/20">
+                    <Icon className="h-6 w-6 text-honey-brown" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-honey-brown">
+                      {workshop.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-honey-brown-light/90">
+                      {workshop.description}
+                    </p>
+                  </div>
+                  <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-honey-brown/10 pt-4 text-xs text-honey-brown-light/85">
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      {workshop.duration}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Euro className="h-3.5 w-3.5" aria-hidden="true" />
+                      {workshop.price}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+                      {workshop.schedule}
+                    </span>
+                  </div>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

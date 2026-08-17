@@ -112,7 +112,7 @@ export default function CheckoutForm() {
         <div className="flex flex-col gap-8 lg:col-span-2">
           {/* Contact details */}
           <section>
-            <h2 className="font-serif text-lg font-semibold text-honey-brown">
+            <h2 className="font-display text-lg font-semibold text-honey-brown">
               Contact Details
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -160,7 +160,7 @@ export default function CheckoutForm() {
 
           {/* Delivery method */}
           <section>
-            <h2 className="font-serif text-lg font-semibold text-honey-brown">
+            <h2 className="font-display text-lg font-semibold text-honey-brown">
               Delivery Method
             </h2>
             <FormField
@@ -181,7 +181,7 @@ export default function CheckoutForm() {
                           className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                             field.value === option.value
                               ? "border-honey-indigo bg-honey-indigo/5"
-                              : "border-honey-cream-dark hover:border-honey-brown/30"
+                              : "border-honey-brown/10 hover:border-honey-brown/30"
                           }`}
                         >
                           <RadioGroupItem
@@ -193,7 +193,7 @@ export default function CheckoutForm() {
                             <span className="block text-sm font-semibold text-honey-brown">
                               {option.label}
                             </span>
-                            <span className="mt-0.5 block text-xs text-honey-brown-light/70">
+                            <span className="mt-0.5 block text-xs text-honey-brown-light/85">
                               {option.description}
                             </span>
                           </span>
@@ -266,7 +266,7 @@ export default function CheckoutForm() {
 
           {/* Payment method */}
           <section>
-            <h2 className="font-serif text-lg font-semibold text-honey-brown">Payment</h2>
+            <h2 className="font-display text-lg font-semibold text-honey-brown">Payment</h2>
             <FormField
               control={form.control}
               name="paymentMethod"
@@ -285,7 +285,7 @@ export default function CheckoutForm() {
                           className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
                             field.value === option.value
                               ? "border-honey-indigo bg-honey-indigo/5"
-                              : "border-honey-cream-dark hover:border-honey-brown/30"
+                              : "border-honey-brown/10 hover:border-honey-brown/30"
                           }`}
                         >
                           <RadioGroupItem
@@ -297,7 +297,7 @@ export default function CheckoutForm() {
                             <span className="block text-sm font-semibold text-honey-brown">
                               {option.label}
                             </span>
-                            <span className="mt-0.5 block text-xs text-honey-brown-light/70">
+                            <span className="mt-0.5 block text-xs text-honey-brown-light/85">
                               {option.description}
                             </span>
                           </span>
@@ -320,8 +320,8 @@ export default function CheckoutForm() {
 
         {/* Order review */}
         <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-honey-cream-dark bg-white p-6">
-            <h2 className="font-serif text-lg font-semibold text-honey-brown">
+          <div className="rounded-2xl border border-honey-brown/10 bg-white p-6">
+            <h2 className="font-display text-lg font-semibold text-honey-brown">
               Order ({items.length} {items.length === 1 ? "item" : "items"})
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
@@ -332,9 +332,9 @@ export default function CheckoutForm() {
                   </div>
                   <div className="flex-1 text-sm">
                     <p className="font-medium text-honey-brown">{item.name}</p>
-                    <p className="text-xs text-honey-brown-light/70">Qty {item.quantity}</p>
+                    <p className="text-xs text-honey-brown-light/85">Qty {item.quantity}</p>
                   </div>
-                  <span className="text-sm font-semibold text-honey-brown">
+                  <span className="tabular-nums text-sm font-semibold text-honey-brown">
                     €{(item.price * item.quantity).toFixed(2)}
                   </span>
                 </li>
@@ -348,7 +348,7 @@ export default function CheckoutForm() {
             type="submit"
             form="checkout-form"
             disabled={submitting || items.length === 0}
-            className="flex items-center justify-center gap-2 rounded-lg bg-honey-indigo px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-full bg-honey-indigo px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {submitting ? "Placing Order…" : "Place Order"}

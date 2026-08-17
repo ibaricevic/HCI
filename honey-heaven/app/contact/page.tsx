@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/contact-form";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Accordion,
   AccordionContent,
@@ -12,10 +11,13 @@ import {
 } from "@/components/ui/accordion";
 import { MapPin, Phone, Mail, Clock, Truck, Instagram, CalendarDays } from "lucide-react";
 import NewsletterSignup from "@/components/home/NewsletterSignup";
+import SectionHeading from "@/components/common/SectionHeading";
+import Reveal from "@/components/common/Reveal";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with Honey Heaven. Questions about our products, farm tours, or wholesale inquiries - we'd love to hear from you.",
+  title: "Contact Us — Questions, Tours & Wholesale",
+  description:
+    "Get in touch with Honey Heaven. Questions about our products, farm tours, or wholesale inquiries — we'd love to hear from you.",
 };
 
 const contactInfo = [
@@ -68,13 +70,16 @@ const faqs = [
   },
 ];
 
-const instagramSeeds = [
-  "ig-honeycomb-frame",
-  "ig-jar-lineup",
-  "ig-lavender-field",
-  "ig-farm-visit",
-  "ig-beekeeper-suit",
-  "ig-honey-pour",
+// A small honest mosaic of our own farm/product photography — not a live
+// Instagram feed embed, which this project deliberately doesn't wire up
+// (see PRODUCT.md: no real backend/API keys).
+const galleryPhotos = [
+  { src: "/images/products/raw-honeycomb.jpg", alt: "Raw honeycomb fresh from the hive" },
+  { src: "/images/farm/beekeeper-family.jpg", alt: "The family at work in the apiary" },
+  { src: "/images/products/lavender-honey.jpg", alt: "Lavender honey harvested on Hvar" },
+  { src: "/images/products/beeswax-candles.jpg", alt: "Hand-poured beeswax candles" },
+  { src: "/images/farm/honey-texture.jpg", alt: "Close-up of creamed honey texture" },
+  { src: "/images/products/royal-jelly.png", alt: "A jar of royal jelly with fresh honeycomb" },
 ];
 
 const upcomingEvents = [
@@ -100,30 +105,30 @@ const shippingInfo = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div>
       {/* Hero */}
-      <section className="bg-secondary/30 py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <h1 className="font-serif text-4xl font-bold text-accent sm:text-5xl">
+      <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-honey-brown sm:text-5xl">
             Get in Touch
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Have a question about our products? Want to book a farm tour? 
+          <p className="mt-4 text-lg text-honey-brown-light/90">
+            Have a question about our products? Want to book a farm tour?
             We&apos;d love to hear from you.
           </p>
         </div>
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+      <section className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Contact Form */}
             <div>
-              <h2 className="font-serif text-2xl font-bold text-accent">
+              <h2 className="font-display text-2xl font-bold text-honey-brown">
                 Send Us a Message
               </h2>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-2 text-honey-brown-light/80">
                 Fill out the form below and we&apos;ll get back to you within 24 hours.
               </p>
               <div className="mt-8">
@@ -135,33 +140,31 @@ export default function ContactPage() {
 
             {/* Contact Info */}
             <div>
-              <h2 className="font-serif text-2xl font-bold text-accent">
+              <h2 className="font-display text-2xl font-bold text-honey-brown">
                 Contact Information
               </h2>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-2 text-honey-brown-light/80">
                 Prefer to reach out directly? Here&apos;s how you can find us.
               </p>
               <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {contactInfo.map((item) => (
-                  <Card key={item.title}>
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                          <item.icon className="h-5 w-5 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-accent">{item.title}</h3>
-                          <div className="mt-1 space-y-1">
-                            {item.details.map((detail, index) => (
-                              <p key={index} className="text-sm text-muted-foreground">
-                                {detail}
-                              </p>
-                            ))}
-                          </div>
+                  <div key={item.title} className="rounded-2xl border border-honey-brown/10 bg-white p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="clip-hex flex h-10 w-10 shrink-0 items-center justify-center bg-honey-indigo/10">
+                        <item.icon className="h-5 w-5 text-honey-indigo" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-honey-brown">{item.title}</h3>
+                        <div className="mt-1 space-y-1">
+                          {item.details.map((detail, index) => (
+                            <p key={index} className="text-sm text-honey-brown-light/80">
+                              {detail}
+                            </p>
+                          ))}
                         </div>
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -170,13 +173,13 @@ export default function ContactPage() {
       </section>
 
       {/* Map */}
-      <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <h2 className="font-serif text-2xl font-bold text-accent">Find Us</h2>
-          <p className="mt-2 text-muted-foreground">
+      <section className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-honey-brown">Find Us</h2>
+          <p className="mt-2 text-honey-brown-light/80">
             Honey Heaven Farm, Countryside Road 42, 52440 Poreč, Istria, Croatia.
           </p>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-honey-cream-dark">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-honey-brown/10">
             <iframe
               title="Map showing the Honey Heaven farm near Poreč, Istria"
               src="https://www.openstreetmap.org/export/embed.html?bbox=13.55%2C45.20%2C13.64%2C45.25&layer=mapnik&marker=45.2269%2C13.5958"
@@ -188,19 +191,19 @@ export default function ContactPage() {
       </section>
 
       {/* Community & social */}
-      <section className="bg-secondary/30 py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+      <section className="honeycomb-bg bg-honey-cream-dark py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                  <Instagram className="h-5 w-5 text-primary" />
+                <div className="clip-hex flex h-10 w-10 items-center justify-center bg-honey-indigo/10">
+                  <Instagram className="h-5 w-5 text-honey-indigo" aria-hidden="true" />
                 </div>
-                <h2 className="font-serif text-2xl font-bold text-accent">
+                <h2 className="font-display text-2xl font-bold text-honey-brown">
                   Follow Along
                 </h2>
               </div>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-2 text-honey-brown-light/80">
                 We post from the apiary most weeks —{" "}
                 <Link
                   href="https://instagram.com"
@@ -210,46 +213,41 @@ export default function ContactPage() {
                 >
                   @honeyheavenhr
                 </Link>{" "}
-                on Instagram.
+                on Instagram. A few of our own favorites, below.
               </p>
               <div className="mt-6 grid grid-cols-3 gap-2">
-                {instagramSeeds.map((seed) => (
-                  <div
-                    key={seed}
-                    className="relative aspect-square overflow-hidden rounded-lg bg-honey-cream-dark"
-                  >
+                {galleryPhotos.map((photo) => (
+                  <Reveal key={photo.src} className="relative aspect-square overflow-hidden rounded-lg">
                     <Image
-                      src={`https://picsum.photos/seed/${seed}/300/300`}
-                      alt=""
+                      src={photo.src}
+                      alt={photo.alt}
                       fill
                       sizes="150px"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-300 hover:scale-105"
                     />
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
 
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                  <CalendarDays className="h-5 w-5 text-primary" />
+                <div className="clip-hex flex h-10 w-10 items-center justify-center bg-honey-indigo/10">
+                  <CalendarDays className="h-5 w-5 text-honey-indigo" aria-hidden="true" />
                 </div>
-                <h2 className="font-serif text-2xl font-bold text-accent">
+                <h2 className="font-display text-2xl font-bold text-honey-brown">
                   Upcoming Events
                 </h2>
               </div>
               <ul className="mt-6 flex flex-col gap-4">
                 {upcomingEvents.map((event) => (
                   <li key={event.title}>
-                    <Card>
-                      <CardContent className="flex items-center justify-between gap-4 p-4">
-                        <span className="font-medium text-accent">{event.title}</span>
-                        <span className="shrink-0 text-sm text-muted-foreground">
-                          {event.date}
-                        </span>
-                      </CardContent>
-                    </Card>
+                    <div className="flex items-center justify-between gap-4 rounded-2xl border border-honey-brown/10 bg-white p-4">
+                      <span className="font-medium text-honey-brown">{event.title}</span>
+                      <span className="batch-stamp shrink-0 text-sm text-honey-brown-light/85">
+                        {event.date}
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -265,28 +263,24 @@ export default function ContactPage() {
       </section>
 
       {/* Shipping Info */}
-      <section id="shipping" className="bg-secondary/30 py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+      <section id="shipping" className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <Truck className="h-6 w-6 text-primary" />
+            <div className="clip-hex flex h-12 w-12 items-center justify-center bg-honey-indigo/10">
+              <Truck className="h-6 w-6 text-honey-indigo" aria-hidden="true" />
             </div>
-            <h2 className="font-serif text-2xl font-bold text-accent">
+            <h2 className="font-display text-2xl font-bold text-honey-brown">
               Shipping Information
             </h2>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {shippingInfo.map((info) => (
-              <Card key={info.title}>
-                <CardHeader>
-                  <CardTitle className="font-serif text-lg text-accent">
-                    {info.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{info.details}</p>
-                </CardContent>
-              </Card>
+              <div key={info.title} className="rounded-2xl border border-honey-brown/10 bg-white p-6">
+                <h3 className="font-display text-lg font-semibold text-honey-brown">
+                  {info.title}
+                </h3>
+                <p className="mt-2 text-sm text-honey-brown-light/80">{info.details}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -296,24 +290,17 @@ export default function ContactPage() {
       <NewsletterSignup />
 
       {/* FAQ */}
-      <section id="faq" className="py-12 lg:py-16">
-        <div className="mx-auto max-w-3xl px-4 lg:px-8">
-          <div className="text-center">
-            <h2 className="font-serif text-2xl font-bold text-accent sm:text-3xl">
-              Frequently Asked Questions
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Find answers to common questions about our products and services.
-            </p>
-          </div>
+      <section id="faq" className="py-14 lg:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="Frequently Asked Questions" align="center" className="mx-auto" />
           <div className="mt-8">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>
-                  <AccordionTrigger className="text-left font-medium text-accent">
+                  <AccordionTrigger className="text-left font-medium text-honey-brown">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
+                  <AccordionContent className="text-honey-brown-light/90">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

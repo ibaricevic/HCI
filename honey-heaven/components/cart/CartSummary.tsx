@@ -29,31 +29,31 @@ export default function CartSummary({
   const remainingForFreeShipping = FREE_SHIPPING_THRESHOLD - subtotal;
 
   return (
-    <div className="rounded-2xl border border-honey-cream-dark bg-white p-6">
-      <h2 className="font-serif text-lg font-semibold text-honey-brown">Order Summary</h2>
+    <div className="rounded-2xl border border-honey-brown/10 bg-white p-6">
+      <h2 className="font-display text-lg font-semibold text-honey-brown">Order Summary</h2>
 
       {remainingForFreeShipping > 0 && subtotal > 0 && (
         <p className="mt-3 rounded-lg bg-honey-amber/15 px-3 py-2 text-xs text-honey-brown">
-          Add €{remainingForFreeShipping.toFixed(2)} more for free shipping.
+          Add <span className="tabular-nums">€{remainingForFreeShipping.toFixed(2)}</span> more for free shipping.
         </p>
       )}
 
       <dl className="mt-4 flex flex-col gap-2.5 text-sm">
         <div className="flex items-center justify-between">
           <dt className="text-honey-brown-light/80">Subtotal</dt>
-          <dd className="font-medium text-honey-brown">€{subtotal.toFixed(2)}</dd>
+          <dd className="tabular-nums font-medium text-honey-brown">€{subtotal.toFixed(2)}</dd>
         </div>
         <div className="flex items-center justify-between">
           <dt className="text-honey-brown-light/80">Shipping</dt>
-          <dd className="font-medium text-honey-brown">
+          <dd className="tabular-nums font-medium text-honey-brown">
             {resolvedShipping === 0 ? "Free" : `€${resolvedShipping.toFixed(2)}`}
           </dd>
         </div>
       </dl>
 
-      <div className="mt-4 flex items-center justify-between border-t border-honey-cream-dark pt-4">
-        <span className="font-serif text-base font-semibold text-honey-brown">Total</span>
-        <span className="font-serif text-xl font-semibold text-honey-brown">
+      <div className="mt-4 flex items-center justify-between border-t border-honey-brown/10 pt-4">
+        <span className="font-display text-base font-semibold text-honey-brown">Total</span>
+        <span className="tabular-nums font-display text-xl font-semibold text-honey-brown">
           €{total.toFixed(2)}
         </span>
       </div>
@@ -61,7 +61,7 @@ export default function CartSummary({
       {showCheckoutButton && (
         <Link
           href={checkoutHref}
-          className="mt-6 block w-full rounded-lg bg-honey-indigo px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90"
+          className="mt-6 block w-full rounded-full bg-honey-indigo px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90"
         >
           {checkoutLabel}
         </Link>

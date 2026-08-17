@@ -19,7 +19,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex items-center rounded-lg border border-honey-cream-dark">
+      <div className="flex items-center rounded-full border border-honey-brown/15">
         <button
           type="button"
           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -47,7 +47,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
         type="button"
         onClick={handleAddToCart}
         disabled={!product.inStock}
-        className="flex-1 rounded-lg bg-honey-indigo px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+        className="flex-1 rounded-full bg-honey-indigo px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
       >
         {product.inStock ? "Add to Cart" : "Out of Stock"}
       </button>

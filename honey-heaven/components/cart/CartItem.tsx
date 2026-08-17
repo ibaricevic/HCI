@@ -10,7 +10,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
   const { updateQuantity, removeItem } = useCart();
 
   return (
-    <div className="flex gap-4 border-b border-honey-cream-dark py-5 last:border-b-0">
+    <div className="flex gap-4 border-b border-honey-brown/10 py-5 last:border-b-0">
       <Link
         href={`/shop/${item.slug}`}
         className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-honey-cream-dark"
@@ -22,7 +22,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
         <div className="flex items-start justify-between gap-3">
           <Link
             href={`/shop/${item.slug}`}
-            className="font-serif text-base font-semibold text-honey-brown hover:underline"
+            className="font-display text-base font-semibold text-honey-brown hover:underline"
           >
             {item.name}
           </Link>
@@ -30,16 +30,16 @@ export default function CartItem({ item }: { item: CartItemType }) {
             type="button"
             onClick={() => removeItem(item.productId)}
             aria-label={`Remove ${item.name} from cart`}
-            className="shrink-0 text-honey-brown-light/50 transition-colors hover:text-destructive"
+            className="shrink-0 text-honey-brown-light/75 transition-colors hover:text-destructive"
           >
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="text-sm text-honey-brown-light/70">€{item.price.toFixed(2)} each</p>
+        <p className="tabular-nums text-sm text-honey-brown-light/85">€{item.price.toFixed(2)} each</p>
 
         <div className="flex items-center justify-between">
-          <div className="flex items-center rounded-lg border border-honey-cream-dark">
+          <div className="flex items-center rounded-lg border border-honey-brown/10">
             <button
               type="button"
               onClick={() => updateQuantity(item.productId, item.quantity - 1)}
@@ -65,7 +65,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
             </button>
           </div>
 
-          <span className="font-serif text-base font-semibold text-honey-brown">
+          <span className="tabular-nums font-display text-base font-semibold text-honey-brown">
             €{(item.price * item.quantity).toFixed(2)}
           </span>
         </div>

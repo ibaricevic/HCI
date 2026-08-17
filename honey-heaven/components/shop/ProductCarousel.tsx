@@ -52,7 +52,7 @@ export default function ProductCarousel({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-honey-brown sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-honey-brown sm:text-3xl">
             {title}
           </h2>
           {description && (

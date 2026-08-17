@@ -95,7 +95,8 @@ export interface Testimonial {
   location?: string;
   rating: 1 | 2 | 3 | 4 | 5;
   quote: string;
-  avatar: string;
+  /** No customer photography exists — rendered as an initials badge instead
+   * of a stock/placeholder headshot. See TestimonialCarousel. */
 }
 
 export interface QuizOption {

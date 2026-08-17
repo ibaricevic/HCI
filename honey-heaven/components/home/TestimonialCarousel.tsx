@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import {
@@ -11,7 +10,17 @@ import {
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/common/SectionHeading";
+import Reveal from "@/components/common/Reveal";
 import { testimonials } from "@/lib/data/testimonials";
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export default function TestimonialCarousel() {
   const [api, setApi] = useState<CarouselApi>();
@@ -63,60 +72,55 @@ export default function TestimonialCarousel() {
         </div>
       </div>
 
-      <Carousel
-        setApi={setApi}
-        opts={{ align: "start", dragFree: true }}
-        className="mt-8 w-full"
-      >
-        <CarouselContent>
-          {testimonials.map((testimonial) => (
-            <CarouselItem
-              key={testimonial.id}
-              className="basis-[85%] sm:basis-1/2 lg:basis-1/3"
-            >
-              <figure className="flex h-full flex-col gap-4 rounded-2xl border border-honey-cream-dark bg-white p-6 shadow-sm">
-                <div className="flex" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`h-4 w-4 ${
-                        i < testimonial.rating
-                          ? "fill-honey-amber text-honey-amber"
-                          : "fill-none text-honey-cream-dark"
-                      }`}
-                    />
-                  ))}
-                  <span className="sr-only">{testimonial.rating} out of 5 stars</span>
-                </div>
-                <blockquote className="flex-1 text-sm text-honey-brown-light/90">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </blockquote>
-                <figcaption className="flex items-center gap-3">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
-                    <Image
-                      src={testimonial.avatar}
-                      alt=""
-                      fill
-                      sizes="40px"
-                      className="object-cover"
-                    />
+      <Reveal className="mt-8">
+        <Carousel setApi={setApi} opts={{ align: "start", dragFree: true }} className="w-full">
+          <CarouselContent>
+            {testimonials.map((testimonial) => (
+              <CarouselItem
+                key={testimonial.id}
+                className="basis-[85%] sm:basis-1/2 lg:basis-1/3"
+              >
+                <figure className="flex h-full flex-col gap-4 rounded-2xl border border-honey-brown/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+                  <div className="flex" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`h-4 w-4 ${
+                          i < testimonial.rating
+                            ? "fill-honey-amber text-honey-amber"
+                            : "fill-none text-honey-cream-dark"
+                        }`}
+                      />
+                    ))}
+                    <span className="sr-only">{testimonial.rating} out of 5 stars</span>
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-honey-brown">
-                      {testimonial.name}
-                    </p>
-                    {testimonial.location && (
-                      <p className="text-xs text-honey-brown-light/70">
-                        {testimonial.location}
+                  <blockquote className="flex-1 text-sm text-honey-brown-light/90">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="flex items-center gap-3">
+                    <div
+                      className="clip-hex flex h-10 w-10 shrink-0 items-center justify-center bg-honey-indigo/10 font-display text-xs font-bold text-honey-indigo"
+                      aria-hidden="true"
+                    >
+                      {initials(testimonial.name)}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-honey-brown">
+                        {testimonial.name}
                       </p>
-                    )}
-                  </div>
-                </figcaption>
-              </figure>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
+                      {testimonial.location && (
+                        <p className="text-xs text-honey-brown-light/85">
+                          {testimonial.location}
+                        </p>
+                      )}
+                    </div>
+                  </figcaption>
+                </figure>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </Reveal>
     </section>
   );
 }

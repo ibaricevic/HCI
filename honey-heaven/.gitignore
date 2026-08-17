@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local design-tooling config (not part of the deliverable)
+.impeccable/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

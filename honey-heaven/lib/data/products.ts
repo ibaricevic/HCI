@@ -1,9 +1,8 @@
 import type { Product } from "@/lib/types";
 
 /**
- * Mock product catalog. Images are picsum.photos placeholders keyed by a
- * stable seed so they stay consistent across builds — see README for the
- * list of real photos to shoot before launch.
+ * Product catalog. Images are real photography in public/images/products —
+ * one hero shot per product (see README for provenance).
  */
 export const products: Product[] = [
   {
@@ -19,10 +18,7 @@ export const products: Product[] = [
     origin: "Harvested from acacia groves along the Sava river valley, Slavonia",
     nutrition: "One tablespoon (21g) ≈ 64 kcal. Raw, unpasteurized, unfiltered.",
     badges: ["Best Seller"],
-    images: [
-      "https://picsum.photos/seed/acacia-honey-1/900/900",
-      "https://picsum.photos/seed/acacia-honey-2/900/900",
-    ],
+    images: ["/images/products/acacia-honey.jpg"],
     inStock: true,
     collections: ["bestsellers"],
     quizTags: ["mild", "floral", "for-tea", "everyday"],
@@ -39,10 +35,7 @@ export const products: Product[] = [
       "No two jars of wildflower honey are quite the same, and that's the point. Our bees forage freely across the meadows surrounding the farm, gathering nectar from clover, dandelion, sage and dozens of other wildflowers as they bloom through the season. The result is a rounded, medium-amber honey with a balanced sweetness — the one we reach for most often at home, and the one we recommend to first-time customers.",
     origin: "Foraged from wildflower meadows surrounding the farm, Istria",
     nutrition: "One tablespoon (21g) ≈ 61 kcal. Raw, unpasteurized, unfiltered.",
-    images: [
-      "https://picsum.photos/seed/wildflower-honey-1/900/900",
-      "https://picsum.photos/seed/wildflower-honey-2/900/900",
-    ],
+    images: ["/images/products/wildflower-honey.png"],
     inStock: true,
     collections: ["bestsellers"],
     quizTags: ["mild", "everyday", "for-tea"],
@@ -60,10 +53,7 @@ export const products: Product[] = [
     origin: "Harvested from chestnut forests in Gorski Kotar",
     nutrition: "One tablespoon (21g) ≈ 60 kcal. Naturally high in minerals and antioxidants.",
     badges: ["Limited Batch"],
-    images: [
-      "https://picsum.photos/seed/chestnut-honey-1/900/900",
-      "https://picsum.photos/seed/chestnut-honey-2/900/900",
-    ],
+    images: ["/images/products/chestnut-honey.jpg"],
     inStock: true,
     collections: [],
     quizTags: ["strong", "dark", "wellness"],
@@ -81,10 +71,7 @@ export const products: Product[] = [
     origin: "Harvested in the hills of Dalmatia, from lavender fields on Hvar",
     nutrition: "One tablespoon (21g) ≈ 63 kcal. Raw, unpasteurized, unfiltered.",
     badges: ["New Harvest"],
-    images: [
-      "https://picsum.photos/seed/lavender-honey-1/900/900",
-      "https://picsum.photos/seed/lavender-honey-2/900/900",
-    ],
+    images: ["/images/products/lavender-honey.jpg"],
     inStock: true,
     collections: ["new-harvest"],
     quizTags: ["mild", "floral", "for-gifting"],
@@ -102,10 +89,7 @@ export const products: Product[] = [
     origin: "Collected from fir and spruce forests near Gorski Kotar",
     nutrition: "One tablespoon (21g) ≈ 58 kcal. Naturally high in minerals; slow to crystallize.",
     badges: ["Limited Batch"],
-    images: [
-      "https://picsum.photos/seed/forest-honeydew-1/900/900",
-      "https://picsum.photos/seed/forest-honeydew-2/900/900",
-    ],
+    images: ["/images/products/forest-honeydew-honey.png"],
     inStock: true,
     collections: [],
     quizTags: ["strong", "dark", "wellness"],
@@ -123,10 +107,7 @@ export const products: Product[] = [
     origin: "Cut fresh from hive frames at the home apiary, Istria",
     nutrition: "Contains raw honey, edible beeswax and trace pollen. Unfiltered, unheated.",
     badges: ["Organic Certified"],
-    images: [
-      "https://picsum.photos/seed/raw-honeycomb-1/900/900",
-      "https://picsum.photos/seed/raw-honeycomb-2/900/900",
-    ],
+    images: ["/images/products/raw-honeycomb.jpg"],
     inStock: true,
     collections: ["bestsellers"],
     quizTags: ["strong", "for-gifting"],
@@ -144,10 +125,7 @@ export const products: Product[] = [
     origin: "Collected from hive entrance traps at the home apiary, Istria",
     nutrition: "One tablespoon (10g) ≈ 30 kcal. Contains trace amino acids, vitamins and enzymes.",
     badges: ["Organic Certified"],
-    images: [
-      "https://picsum.photos/seed/bee-pollen-1/900/900",
-      "https://picsum.photos/seed/bee-pollen-2/900/900",
-    ],
+    images: ["/images/products/bee-pollen.jpg"],
     inStock: true,
     collections: [],
     quizTags: ["wellness", "strong"],
@@ -164,10 +142,7 @@ export const products: Product[] = [
       "Bees make propolis by mixing resin from tree buds with wax and their own enzymes, using it to seal and disinfect the hive. We scrape it carefully from the hive frames and steep it slowly in alcohol to draw out its compounds. A few drops in water or tea is a tradition in our family every autumn. Comes in a dark glass dropper bottle to protect it from light.",
     origin: "Scraped from hive frames at the home apiary, Istria",
     nutrition: "30ml dropper bottle, 20% propolis extract. Take as drops, diluted in water or tea.",
-    images: [
-      "https://picsum.photos/seed/propolis-tincture-1/900/900",
-      "https://picsum.photos/seed/propolis-tincture-2/900/900",
-    ],
+    images: ["/images/products/propolis-tincture.jpg"],
     inStock: true,
     collections: [],
     quizTags: ["wellness", "strong"],
@@ -185,10 +160,7 @@ export const products: Product[] = [
     origin: "Harvested by hand from queen cells at the home apiary, Istria",
     nutrition: "10g jar. Store refrigerated. Traditional serving: 200-300mg daily, taken under the tongue.",
     badges: ["Limited Batch"],
-    images: [
-      "https://picsum.photos/seed/royal-jelly-1/900/900",
-      "https://picsum.photos/seed/royal-jelly-2/900/900",
-    ],
+    images: ["/images/products/royal-jelly.png"],
     inStock: true,
     collections: [],
     quizTags: ["wellness"],
@@ -206,10 +178,7 @@ export const products: Product[] = [
     origin: "Hand-poured from filtered cappings wax at the home apiary, Istria",
     nutrition: "3 pillar candles, approx. 90g and 6-7 hours burn time each. 100% pure beeswax.",
     badges: ["Best Seller"],
-    images: [
-      "https://picsum.photos/seed/beeswax-candles-1/900/900",
-      "https://picsum.photos/seed/beeswax-candles-2/900/900",
-    ],
+    images: ["/images/products/beeswax-candles.jpg"],
     inStock: true,
     collections: ["bestsellers", "gift-sets"],
     quizTags: ["for-gifting"],
@@ -227,10 +196,7 @@ export const products: Product[] = [
     origin: "Cold-processed by hand at the home apiary, Istria",
     nutrition: "100g bar. Ingredients: olive oil, beeswax, raw honey, lye, water. No added fragrance.",
     badges: ["New Harvest"],
-    images: [
-      "https://picsum.photos/seed/honey-soap-1/900/900",
-      "https://picsum.photos/seed/honey-soap-2/900/900",
-    ],
+    images: ["/images/products/honey-soap.jpg"],
     inStock: true,
     collections: ["new-harvest"],
     quizTags: ["for-gifting", "everyday"],
@@ -248,10 +214,7 @@ export const products: Product[] = [
     origin: "Packed and gift-wrapped by hand at the home apiary, Istria",
     nutrition: "Contains: Acacia Honey 250g, Wildflower Honey 250g, Chestnut Honey 250g, 1 beeswax candle, 1 honey soap bar.",
     badges: ["Best Seller"],
-    images: [
-      "https://picsum.photos/seed/gift-box-1/900/900",
-      "https://picsum.photos/seed/gift-box-2/900/900",
-    ],
+    images: ["/images/products/beeswax-candles.jpg"],
     inStock: true,
     collections: ["bestsellers", "gift-sets"],
     quizTags: ["for-gifting"],
@@ -269,10 +232,7 @@ export const products: Product[] = [
     origin: "Packed and gift-wrapped by hand at the home apiary, Istria",
     nutrition: "Contains: Lavender Honey 250g, Bee Pollen 150g, Propolis Tincture 30ml.",
     badges: ["New Harvest"],
-    images: [
-      "https://picsum.photos/seed/discovery-set-1/900/900",
-      "https://picsum.photos/seed/discovery-set-2/900/900",
-    ],
+    images: ["/images/products/lavender-honey.jpg"],
     inStock: true,
     collections: ["gift-sets", "new-harvest"],
     quizTags: ["for-gifting", "wellness"],

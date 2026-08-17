@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-honey-cream-dark bg-white shadow-sm transition-shadow hover:shadow-md">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-honey-brown/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       {/* Stretched link: makes the whole card clickable while keeping the
           Add to Cart button (below) an independent, valid, clickable control. */}
       <Link
@@ -38,10 +38,10 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-square w-full overflow-hidden bg-honey-cream-dark">
         <Image
           src={product.images[0]}
-          alt={product.name}
+          alt={`Jar of ${product.name}${product.origin ? `, ${product.origin.toLowerCase()}` : ""}`}
           fill
           sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 78vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {product.badges && product.badges.length > 0 && (
           <div className="absolute left-2 top-2 flex flex-wrap gap-1.5">
@@ -62,10 +62,10 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <p className="text-xs uppercase tracking-wide text-honey-brown-light/70">
+        <p className="batch-stamp text-[11px] uppercase tracking-wide text-honey-brown-light/85">
           {product.weight}
         </p>
-        <h3 className="font-serif text-lg font-semibold leading-snug text-honey-brown">
+        <h3 className="font-display text-lg font-semibold leading-snug text-honey-brown">
           {product.name}
         </h3>
         <p className="line-clamp-2 flex-1 text-sm text-honey-brown-light/90">
@@ -73,7 +73,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </p>
 
         <div className="mt-3 flex items-center justify-between">
-          <span className="font-serif text-lg font-semibold text-honey-brown">
+          <span className="tabular-nums font-display text-lg font-semibold text-honey-brown">
             €{product.price.toFixed(2)}
           </span>
           <button
@@ -81,7 +81,7 @@ export default function ProductCard({ product }: { product: Product }) {
             onClick={handleAddToCart}
             disabled={!product.inStock}
             aria-label={`Add ${product.name} to cart`}
-            className="relative z-20 flex items-center gap-1 rounded-full bg-honey-indigo px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="relative z-20 flex items-center gap-1 rounded-full bg-honey-indigo px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-honey-indigo/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Add
