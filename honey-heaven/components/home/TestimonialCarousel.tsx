@@ -36,10 +36,7 @@ export default function TestimonialCarousel() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading
-          eyebrow="Reviews"
-          title="What our customers say"
-        />
+        <SectionHeading title="What our customers say" />
         <div className="hidden gap-2 sm:flex">
           <Button
             type="button"

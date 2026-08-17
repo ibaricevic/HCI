@@ -119,6 +119,33 @@ h1, h2, h3, h4, h5, h6 {
   background-size: 60px 104px;
 }
 
+/* Brand the parts the browser draws by default, so the page reads as
+   designed rather than assembled. */
+::selection {
+  background-color: var(--color-honey-indigo);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-honey-cream);
+}
+::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-honey-brown-light) 55%, transparent);
+  border-radius: 999px;
+  border: 3px solid var(--color-honey-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-honey-brown);
+}
+
+html {
+  scrollbar-color: var(--color-honey-brown-light) var(--color-honey-cream);
+}
+
 /* Visible keyboard-focus indicator for the site's hand-built interactive
    elements (Navbar links, product card buttons, quiz options, ...) that
    aren't shadcn/ui primitives and so don't already carry a focus-visible

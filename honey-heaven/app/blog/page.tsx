@@ -28,11 +28,8 @@ export default function BlogPage() {
     <div>
       <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-            From our journal
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
-            Stories from the apiary
+          <h1 className="font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+            From Our Journal
           </h1>
           <p className="mt-4 text-lg text-honey-brown-light/90">
             Beekeeping notes, honey education and recipes from our own kitchen.

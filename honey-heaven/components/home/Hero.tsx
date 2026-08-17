@@ -6,9 +6,6 @@ export default function Hero() {
     <section className="honeycomb-bg relative overflow-hidden bg-honey-cream-dark">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-6">
-          <span className="w-fit rounded-full bg-honey-amber/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-honey-brown">
-            Family-run apiary · Croatia
-          </span>
           <h1 className="font-serif text-4xl font-bold leading-tight text-honey-brown sm:text-5xl lg:text-6xl">
             Raw honey, straight from our hives to your table.
           </h1>

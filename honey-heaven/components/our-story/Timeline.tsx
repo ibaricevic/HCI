@@ -46,18 +46,20 @@ export default function Timeline() {
         aria-hidden="true"
       />
       <ol className="flex flex-col gap-8">
-        {steps.map((step, index) => (
+        {steps.map((step) => (
           <li key={step.title} className="relative flex gap-5 sm:gap-6">
             <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-honey-amber/20">
               <step.icon className="h-5 w-5 text-honey-brown" aria-hidden="true" />
             </div>
             <div className="pb-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-                Step {index + 1} · {step.season}
-              </span>
-              <h3 className="mt-1 font-serif text-xl font-semibold text-honey-brown">
-                {step.title}
-              </h3>
+              <div className="flex items-baseline gap-3">
+                <h3 className="font-serif text-xl font-semibold text-honey-brown">
+                  {step.title}
+                </h3>
+                <span className="text-xs font-medium text-honey-brown-light/60">
+                  {step.season}
+                </span>
+              </div>
               <p className="mt-1 max-w-xl text-sm text-honey-brown-light/90">
                 {step.description}
               </p>

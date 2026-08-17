@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import SectionHeading from "@/components/common/SectionHeading";
@@ -45,10 +45,6 @@ export default function HoneyFinderQuiz() {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* Left: framing copy */}
           <div className="honeycomb-bg flex flex-col justify-center gap-4 bg-honey-cream-dark p-8 sm:p-12">
-            <span className="flex w-fit items-center gap-2 rounded-full bg-honey-indigo/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Find Your Honey
-            </span>
             <SectionHeading
               title="Not sure which honey is for you?"
               description="Answer three quick questions and we'll match you with the jar to start with. Takes about 30 seconds."
@@ -83,9 +79,9 @@ export default function HoneyFinderQuiz() {
               </div>
             ) : result ? (
               <div className="flex flex-col gap-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-                  Your match
-                </span>
+                <p className="text-sm font-medium text-honey-brown-light/80">
+                  Based on your answers, we&apos;d start you with this one:
+                </p>
                 <div className="flex gap-4">
                   <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-honey-cream-dark">
                     <Image

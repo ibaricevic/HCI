@@ -10,7 +10,7 @@ export default function BlogTeaser() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading eyebrow="From our journal" title="Stories from the apiary" />
+        <SectionHeading title="Stories from the apiary" />
         <Link
           href="/blog"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-honey-indigo hover:underline"

@@ -16,9 +16,6 @@ export default function AboutTeaser() {
           />
         </div>
         <div className="order-1 flex flex-col gap-4 lg:order-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-            About us
-          </span>
           <h2 className="font-serif text-3xl font-semibold text-honey-brown sm:text-4xl">
             Three generations, one apiary.
           </h2>

@@ -56,10 +56,7 @@ export default function LearnAndVisitPage() {
       {/* Hero */}
       <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-            Learn &amp; Visit
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+          <h1 className="font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
             Come see the hives for yourself
           </h1>
           <p className="mt-4 text-lg text-honey-brown-light/90">
@@ -72,7 +69,6 @@ export default function LearnAndVisitPage() {
       {/* Workshops / courses */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Experiences"
           title="Tours & workshops"
           description="Every experience is led by a member of the family, in small groups."
         />
@@ -110,8 +106,7 @@ export default function LearnAndVisitPage() {
       <section className="honeycomb-bg bg-honey-cream-dark py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Book your visit"
-            title="Request a booking"
+            title="Book Your Visit"
             description="Tell us when you'd like to come — we'll confirm by email within 24 hours. This is a request, not an instant booking; no payment is taken here."
           />
           <div className="mt-8 rounded-2xl bg-white p-6 sm:p-8">
@@ -123,7 +118,6 @@ export default function LearnAndVisitPage() {
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Before you come"
           title="Visiting FAQ"
           align="center"
           className="mx-auto"

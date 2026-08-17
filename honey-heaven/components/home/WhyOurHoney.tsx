@@ -1,18 +1,12 @@
 import { Leaf, Home, Sprout, MapPin } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 
-const reasons = [
+const secondaryReasons = [
   {
     icon: Leaf,
     title: "100% Natural",
     description:
       "Never heated above hive temperature, never blended with syrup — just honey, filtered and jarred.",
-  },
-  {
-    icon: Home,
-    title: "Family-Run",
-    description:
-      "Every hive is tended by hand by the same family, three generations running, no outside labor.",
   },
   {
     icon: Sprout,
@@ -33,26 +27,44 @@ export default function WhyOurHoney() {
     <section className="honeycomb-bg bg-honey-cream-dark py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Why our honey"
           title="Honey the way it used to be made"
           align="center"
           className="mx-auto"
         />
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {reasons.map((reason) => (
-            <div
-              key={reason.title}
-              className="flex flex-col items-center gap-3 rounded-2xl bg-white p-6 text-center shadow-sm"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-honey-amber/20">
-                <reason.icon className="h-6 w-6 text-honey-brown" aria-hidden="true" />
-              </div>
-              <h3 className="font-serif text-lg font-semibold text-honey-brown">
-                {reason.title}
-              </h3>
-              <p className="text-sm text-honey-brown-light/90">{reason.description}</p>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-5 lg:items-stretch">
+          {/* The core claim gets the room to breathe, not an equal-sized box. */}
+          <div className="flex flex-col justify-center gap-4 rounded-2xl bg-white p-8 lg:col-span-2 lg:p-10">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-honey-amber/20">
+              <Home className="h-7 w-7 text-honey-brown" aria-hidden="true" />
             </div>
-          ))}
+            <h3 className="font-serif text-2xl font-semibold text-honey-brown">
+              Family-Run, Three Generations
+            </h3>
+            <p className="text-base text-honey-brown-light/90">
+              Every hive is tended by hand by the same family — no outside labor,
+              nothing automated or outsourced. My grandfather taught my father,
+              and my father taught me.
+            </p>
+          </div>
+
+          <div className="flex flex-col divide-y divide-honey-cream-dark rounded-2xl bg-white lg:col-span-3">
+            {secondaryReasons.map((reason) => (
+              <div key={reason.title} className="flex items-start gap-4 p-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-honey-amber/20">
+                  <reason.icon className="h-5 w-5 text-honey-brown" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-semibold text-honey-brown">
+                    {reason.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-honey-brown-light/90">
+                    {reason.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

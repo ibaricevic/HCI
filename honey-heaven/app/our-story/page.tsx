@@ -36,10 +36,7 @@ export default function OurStoryPage() {
       {/* Hero */}
       <section className="honeycomb-bg bg-honey-cream-dark py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-indigo">
-            Our Story
-          </span>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
+          <h1 className="font-serif text-4xl font-bold text-honey-brown sm:text-5xl">
             Three generations, one apiary in Istria
           </h1>
           <p className="mt-4 text-lg text-honey-brown-light/90">
@@ -90,8 +87,7 @@ export default function OurStoryPage() {
       <section className="honeycomb-bg bg-honey-cream-dark py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="From hive to jar"
-            title="How our honey is made"
+            title="From hive to jar"
             description="The same four steps, every harvest, for three generations."
           />
           <div className="mt-10">
@@ -103,7 +99,6 @@ export default function OurStoryPage() {
       {/* Meet the family */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Meet the family"
           title="Who's actually behind the jars"
           align="center"
           className="mx-auto"
